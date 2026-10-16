@@ -4,20 +4,20 @@
  *  Every import resolves and every wrapper pops the correct number of
  *  stdcall arguments, so the port links. Each stub prints a one-shot
  *  `TODO import <name>` on stderr the first time the guest calls it,
- *  Weak on ELF (WinApi-nc-impl.c can override); strong on Windows
+ *  Weak on ELF (WinApi-game-impl.c can override); strong on Windows
  *  because mingw bfd does not resolve COFF weak externals.
  *  Added per function as runtime testing demands.
  *
  *  Generated: 2026-10-15
  */
 
-#include "WinApi-nc.h"
+#include "WinApi-game.h"
 #include <stdio.h>
 
 #if defined(__GNUC__) && !defined(_WIN32)
-#define NC_STUB __attribute__((weak))
+#define GAME_STUB __attribute__((weak))
 #else
-#define NC_STUB
+#define GAME_STUB
 #endif
 
 #ifdef __cplusplus
@@ -25,7 +25,7 @@ extern "C" {
 #endif
 
 /* DirectInputCreateA (DINPUT.dll) */
-NC_STUB uint32_t CCALL DirectInputCreateA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL DirectInputCreateA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import DirectInputCreateA\n");
@@ -33,7 +33,7 @@ NC_STUB uint32_t CCALL DirectInputCreateA_c(uint32_t a0, uint32_t a1, uint32_t a
 }
 
 /* joyConfigChanged (WINMM.dll) */
-NC_STUB uint32_t CCALL joyConfigChanged_c(uint32_t a0)
+GAME_STUB uint32_t CCALL joyConfigChanged_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import joyConfigChanged\n");
@@ -41,7 +41,7 @@ NC_STUB uint32_t CCALL joyConfigChanged_c(uint32_t a0)
 }
 
 /* joyGetDevCapsA (WINMM.dll) */
-NC_STUB uint32_t CCALL joyGetDevCapsA_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL joyGetDevCapsA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import joyGetDevCapsA\n");
@@ -49,7 +49,7 @@ NC_STUB uint32_t CCALL joyGetDevCapsA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* joyGetPosEx (WINMM.dll) */
-NC_STUB uint32_t CCALL joyGetPosEx_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL joyGetPosEx_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import joyGetPosEx\n");
@@ -57,7 +57,7 @@ NC_STUB uint32_t CCALL joyGetPosEx_c(uint32_t a0, uint32_t a1)
 }
 
 /* mciSendStringA (WINMM.dll) */
-NC_STUB uint32_t CCALL mciSendStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL mciSendStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import mciSendStringA\n");
@@ -65,7 +65,7 @@ NC_STUB uint32_t CCALL mciSendStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, u
 }
 
 /* mciGetErrorStringA (WINMM.dll) */
-NC_STUB uint32_t CCALL mciGetErrorStringA_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL mciGetErrorStringA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import mciGetErrorStringA\n");
@@ -73,7 +73,7 @@ NC_STUB uint32_t CCALL mciGetErrorStringA_c(uint32_t a0, uint32_t a1, uint32_t a
 }
 
 /* DirectDrawCreate (DDRAW.dll) */
-NC_STUB uint32_t CCALL DirectDrawCreate_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL DirectDrawCreate_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import DirectDrawCreate\n");
@@ -81,7 +81,7 @@ NC_STUB uint32_t CCALL DirectDrawCreate_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* DirectDrawEnumerateA (DDRAW.dll) */
-NC_STUB uint32_t CCALL DirectDrawEnumerateA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL DirectDrawEnumerateA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import DirectDrawEnumerateA\n");
@@ -89,7 +89,7 @@ NC_STUB uint32_t CCALL DirectDrawEnumerateA_c(uint32_t a0, uint32_t a1)
 }
 
 /* DirectSoundCreate (DSOUND.dll) */
-NC_STUB uint32_t CCALL DirectSoundCreate_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL DirectSoundCreate_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import DirectSoundCreate\n");
@@ -97,7 +97,7 @@ NC_STUB uint32_t CCALL DirectSoundCreate_c(uint32_t a0, uint32_t a1, uint32_t a2
 }
 
 /* GetCurrentProcess (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetCurrentProcess_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetCurrentProcess_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetCurrentProcess\n");
@@ -105,7 +105,7 @@ NC_STUB uint32_t CCALL GetCurrentProcess_c(uint32_t a0)
 }
 
 /* WaitForSingleObject (KERNEL32.dll) */
-NC_STUB uint32_t CCALL WaitForSingleObject_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL WaitForSingleObject_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import WaitForSingleObject\n");
@@ -113,7 +113,7 @@ NC_STUB uint32_t CCALL WaitForSingleObject_c(uint32_t a0, uint32_t a1)
 }
 
 /* GetProfileStringA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetProfileStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
+GAME_STUB uint32_t CCALL GetProfileStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4;
     fprintf(stderr, "TODO import GetProfileStringA\n");
@@ -121,7 +121,7 @@ NC_STUB uint32_t CCALL GetProfileStringA_c(uint32_t a0, uint32_t a1, uint32_t a2
 }
 
 /* SetThreadPriority (KERNEL32.dll) */
-NC_STUB uint32_t CCALL SetThreadPriority_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL SetThreadPriority_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import SetThreadPriority\n");
@@ -129,7 +129,7 @@ NC_STUB uint32_t CCALL SetThreadPriority_c(uint32_t a0, uint32_t a1)
 }
 
 /* SetPriorityClass (KERNEL32.dll) */
-NC_STUB uint32_t CCALL SetPriorityClass_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL SetPriorityClass_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import SetPriorityClass\n");
@@ -137,7 +137,7 @@ NC_STUB uint32_t CCALL SetPriorityClass_c(uint32_t a0, uint32_t a1)
 }
 
 /* CreateThread (KERNEL32.dll) */
-NC_STUB uint32_t CCALL CreateThread_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
+GAME_STUB uint32_t CCALL CreateThread_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     fprintf(stderr, "TODO import CreateThread\n");
@@ -145,7 +145,7 @@ NC_STUB uint32_t CCALL CreateThread_c(uint32_t a0, uint32_t a1, uint32_t a2, uin
 }
 
 /* CreateSemaphoreA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL CreateSemaphoreA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL CreateSemaphoreA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import CreateSemaphoreA\n");
@@ -153,7 +153,7 @@ NC_STUB uint32_t CCALL CreateSemaphoreA_c(uint32_t a0, uint32_t a1, uint32_t a2,
 }
 
 /* GetThreadPriority (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetThreadPriority_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetThreadPriority_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetThreadPriority\n");
@@ -161,7 +161,7 @@ NC_STUB uint32_t CCALL GetThreadPriority_c(uint32_t a0)
 }
 
 /* GetCurrentThread (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetCurrentThread_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetCurrentThread_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetCurrentThread\n");
@@ -169,7 +169,7 @@ NC_STUB uint32_t CCALL GetCurrentThread_c(uint32_t a0)
 }
 
 /* SuspendThread (KERNEL32.dll) */
-NC_STUB uint32_t CCALL SuspendThread_c(uint32_t a0)
+GAME_STUB uint32_t CCALL SuspendThread_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import SuspendThread\n");
@@ -177,7 +177,7 @@ NC_STUB uint32_t CCALL SuspendThread_c(uint32_t a0)
 }
 
 /* ReleaseSemaphore (KERNEL32.dll) */
-NC_STUB uint32_t CCALL ReleaseSemaphore_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL ReleaseSemaphore_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import ReleaseSemaphore\n");
@@ -185,7 +185,7 @@ NC_STUB uint32_t CCALL ReleaseSemaphore_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* MapViewOfFile (KERNEL32.dll) */
-NC_STUB uint32_t CCALL MapViewOfFile_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
+GAME_STUB uint32_t CCALL MapViewOfFile_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4;
     fprintf(stderr, "TODO import MapViewOfFile\n");
@@ -193,7 +193,7 @@ NC_STUB uint32_t CCALL MapViewOfFile_c(uint32_t a0, uint32_t a1, uint32_t a2, ui
 }
 
 /* CreateFileMappingA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL CreateFileMappingA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
+GAME_STUB uint32_t CCALL CreateFileMappingA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     fprintf(stderr, "TODO import CreateFileMappingA\n");
@@ -201,7 +201,7 @@ NC_STUB uint32_t CCALL CreateFileMappingA_c(uint32_t a0, uint32_t a1, uint32_t a
 }
 
 /* CreateFileA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL CreateFileA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6)
+GAME_STUB uint32_t CCALL CreateFileA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
     fprintf(stderr, "TODO import CreateFileA\n");
@@ -209,7 +209,7 @@ NC_STUB uint32_t CCALL CreateFileA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint
 }
 
 /* LocalAlloc (KERNEL32.dll) */
-NC_STUB uint32_t CCALL LocalAlloc_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL LocalAlloc_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import LocalAlloc\n");
@@ -217,7 +217,7 @@ NC_STUB uint32_t CCALL LocalAlloc_c(uint32_t a0, uint32_t a1)
 }
 
 /* LocalFree (KERNEL32.dll) */
-NC_STUB uint32_t CCALL LocalFree_c(uint32_t a0)
+GAME_STUB uint32_t CCALL LocalFree_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import LocalFree\n");
@@ -225,7 +225,7 @@ NC_STUB uint32_t CCALL LocalFree_c(uint32_t a0)
 }
 
 /* CloseHandle (KERNEL32.dll) */
-NC_STUB uint32_t CCALL CloseHandle_c(uint32_t a0)
+GAME_STUB uint32_t CCALL CloseHandle_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import CloseHandle\n");
@@ -233,7 +233,7 @@ NC_STUB uint32_t CCALL CloseHandle_c(uint32_t a0)
 }
 
 /* UnmapViewOfFile (KERNEL32.dll) */
-NC_STUB uint32_t CCALL UnmapViewOfFile_c(uint32_t a0)
+GAME_STUB uint32_t CCALL UnmapViewOfFile_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import UnmapViewOfFile\n");
@@ -241,7 +241,7 @@ NC_STUB uint32_t CCALL UnmapViewOfFile_c(uint32_t a0)
 }
 
 /* GetCurrentDirectoryA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetCurrentDirectoryA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL GetCurrentDirectoryA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import GetCurrentDirectoryA\n");
@@ -249,7 +249,7 @@ NC_STUB uint32_t CCALL GetCurrentDirectoryA_c(uint32_t a0, uint32_t a1)
 }
 
 /* GetVolumeInformationA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetVolumeInformationA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7)
+GAME_STUB uint32_t CCALL GetVolumeInformationA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7;
     fprintf(stderr, "TODO import GetVolumeInformationA\n");
@@ -257,7 +257,7 @@ NC_STUB uint32_t CCALL GetVolumeInformationA_c(uint32_t a0, uint32_t a1, uint32_
 }
 
 /* GetPriorityClass (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetPriorityClass_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetPriorityClass_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetPriorityClass\n");
@@ -265,7 +265,7 @@ NC_STUB uint32_t CCALL GetPriorityClass_c(uint32_t a0)
 }
 
 /* GetDriveTypeA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetDriveTypeA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetDriveTypeA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetDriveTypeA\n");
@@ -273,7 +273,7 @@ NC_STUB uint32_t CCALL GetDriveTypeA_c(uint32_t a0)
 }
 
 /* GetSystemDirectoryA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetSystemDirectoryA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL GetSystemDirectoryA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import GetSystemDirectoryA\n");
@@ -281,7 +281,7 @@ NC_STUB uint32_t CCALL GetSystemDirectoryA_c(uint32_t a0, uint32_t a1)
 }
 
 /* GetSystemDefaultLangID (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetSystemDefaultLangID_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetSystemDefaultLangID_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetSystemDefaultLangID\n");
@@ -289,7 +289,7 @@ NC_STUB uint32_t CCALL GetSystemDefaultLangID_c(uint32_t a0)
 }
 
 /* GlobalFree (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GlobalFree_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GlobalFree_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GlobalFree\n");
@@ -297,7 +297,7 @@ NC_STUB uint32_t CCALL GlobalFree_c(uint32_t a0)
 }
 
 /* GlobalLock (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GlobalLock_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GlobalLock_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GlobalLock\n");
@@ -305,7 +305,7 @@ NC_STUB uint32_t CCALL GlobalLock_c(uint32_t a0)
 }
 
 /* GlobalAlloc (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GlobalAlloc_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL GlobalAlloc_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import GlobalAlloc\n");
@@ -313,7 +313,7 @@ NC_STUB uint32_t CCALL GlobalAlloc_c(uint32_t a0, uint32_t a1)
 }
 
 /* GlobalUnlock (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GlobalUnlock_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GlobalUnlock_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GlobalUnlock\n");
@@ -321,7 +321,7 @@ NC_STUB uint32_t CCALL GlobalUnlock_c(uint32_t a0)
 }
 
 /* GlobalReAlloc (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GlobalReAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL GlobalReAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import GlobalReAlloc\n");
@@ -329,7 +329,7 @@ NC_STUB uint32_t CCALL GlobalReAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* GlobalFlags (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GlobalFlags_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GlobalFlags_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GlobalFlags\n");
@@ -337,7 +337,7 @@ NC_STUB uint32_t CCALL GlobalFlags_c(uint32_t a0)
 }
 
 /* GlobalSize (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GlobalSize_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GlobalSize_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GlobalSize\n");
@@ -345,7 +345,7 @@ NC_STUB uint32_t CCALL GlobalSize_c(uint32_t a0)
 }
 
 /* GlobalMemoryStatus (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GlobalMemoryStatus_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GlobalMemoryStatus_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GlobalMemoryStatus\n");
@@ -353,7 +353,7 @@ NC_STUB uint32_t CCALL GlobalMemoryStatus_c(uint32_t a0)
 }
 
 /* GlobalCompact (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GlobalCompact_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GlobalCompact_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GlobalCompact\n");
@@ -361,7 +361,7 @@ NC_STUB uint32_t CCALL GlobalCompact_c(uint32_t a0)
 }
 
 /* lstrcpyA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL lstrcpyA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL lstrcpyA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import lstrcpyA\n");
@@ -369,7 +369,7 @@ NC_STUB uint32_t CCALL lstrcpyA_c(uint32_t a0, uint32_t a1)
 }
 
 /* GetTickCount (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetTickCount_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetTickCount_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetTickCount\n");
@@ -377,7 +377,7 @@ NC_STUB uint32_t CCALL GetTickCount_c(uint32_t a0)
 }
 
 /* FreeLibrary (KERNEL32.dll) */
-NC_STUB uint32_t CCALL FreeLibrary_c(uint32_t a0)
+GAME_STUB uint32_t CCALL FreeLibrary_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import FreeLibrary\n");
@@ -385,7 +385,7 @@ NC_STUB uint32_t CCALL FreeLibrary_c(uint32_t a0)
 }
 
 /* GetProcAddress (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetProcAddress_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL GetProcAddress_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import GetProcAddress\n");
@@ -393,7 +393,7 @@ NC_STUB uint32_t CCALL GetProcAddress_c(uint32_t a0, uint32_t a1)
 }
 
 /* LoadLibraryA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL LoadLibraryA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL LoadLibraryA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import LoadLibraryA\n");
@@ -401,7 +401,7 @@ NC_STUB uint32_t CCALL LoadLibraryA_c(uint32_t a0)
 }
 
 /* ReadProcessMemory (KERNEL32.dll) */
-NC_STUB uint32_t CCALL ReadProcessMemory_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
+GAME_STUB uint32_t CCALL ReadProcessMemory_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4;
     fprintf(stderr, "TODO import ReadProcessMemory\n");
@@ -409,7 +409,7 @@ NC_STUB uint32_t CCALL ReadProcessMemory_c(uint32_t a0, uint32_t a1, uint32_t a2
 }
 
 /* OutputDebugStringA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL OutputDebugStringA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL OutputDebugStringA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import OutputDebugStringA\n");
@@ -417,7 +417,7 @@ NC_STUB uint32_t CCALL OutputDebugStringA_c(uint32_t a0)
 }
 
 /* GetVersionExA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetVersionExA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetVersionExA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetVersionExA\n");
@@ -425,7 +425,7 @@ NC_STUB uint32_t CCALL GetVersionExA_c(uint32_t a0)
 }
 
 /* ExitProcess (KERNEL32.dll) */
-NC_STUB uint32_t CCALL ExitProcess_c(uint32_t a0)
+GAME_STUB uint32_t CCALL ExitProcess_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import ExitProcess\n");
@@ -433,7 +433,7 @@ NC_STUB uint32_t CCALL ExitProcess_c(uint32_t a0)
 }
 
 /* TerminateProcess (KERNEL32.dll) */
-NC_STUB uint32_t CCALL TerminateProcess_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL TerminateProcess_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import TerminateProcess\n");
@@ -441,7 +441,7 @@ NC_STUB uint32_t CCALL TerminateProcess_c(uint32_t a0, uint32_t a1)
 }
 
 /* GetLogicalDriveStringsA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetLogicalDriveStringsA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL GetLogicalDriveStringsA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import GetLogicalDriveStringsA\n");
@@ -449,7 +449,7 @@ NC_STUB uint32_t CCALL GetLogicalDriveStringsA_c(uint32_t a0, uint32_t a1)
 }
 
 /* FindResourceA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL FindResourceA_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL FindResourceA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import FindResourceA\n");
@@ -457,21 +457,21 @@ NC_STUB uint32_t CCALL FindResourceA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* GetCommandLineA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetCommandLineA_c(void)
+GAME_STUB uint32_t CCALL GetCommandLineA_c(void)
 {
     fprintf(stderr, "TODO import GetCommandLineA\n");
     return 0;
 }
 
 /* GetVersion (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetVersion_c(void)
+GAME_STUB uint32_t CCALL GetVersion_c(void)
 {
     fprintf(stderr, "TODO import GetVersion\n");
     return 0;
 }
 
 /* HeapAlloc (KERNEL32.dll) */
-NC_STUB uint32_t CCALL HeapAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL HeapAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import HeapAlloc\n");
@@ -479,7 +479,7 @@ NC_STUB uint32_t CCALL HeapAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* HeapSize (KERNEL32.dll) */
-NC_STUB uint32_t CCALL HeapSize_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL HeapSize_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import HeapSize\n");
@@ -487,7 +487,7 @@ NC_STUB uint32_t CCALL HeapSize_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* HeapFree (KERNEL32.dll) */
-NC_STUB uint32_t CCALL HeapFree_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL HeapFree_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import HeapFree\n");
@@ -495,7 +495,7 @@ NC_STUB uint32_t CCALL HeapFree_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* LoadResource (KERNEL32.dll) */
-NC_STUB uint32_t CCALL LoadResource_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6)
+GAME_STUB uint32_t CCALL LoadResource_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
     fprintf(stderr, "TODO import LoadResource\n");
@@ -503,7 +503,7 @@ NC_STUB uint32_t CCALL LoadResource_c(uint32_t a0, uint32_t a1, uint32_t a2, uin
 }
 
 /* ResumeThread (KERNEL32.dll) */
-NC_STUB uint32_t CCALL ResumeThread_c(uint32_t a0)
+GAME_STUB uint32_t CCALL ResumeThread_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import ResumeThread\n");
@@ -511,7 +511,7 @@ NC_STUB uint32_t CCALL ResumeThread_c(uint32_t a0)
 }
 
 /* FileTimeToSystemTime (KERNEL32.dll) */
-NC_STUB uint32_t CCALL FileTimeToSystemTime_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL FileTimeToSystemTime_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import FileTimeToSystemTime\n");
@@ -519,7 +519,7 @@ NC_STUB uint32_t CCALL FileTimeToSystemTime_c(uint32_t a0, uint32_t a1)
 }
 
 /* FileTimeToLocalFileTime (KERNEL32.dll) */
-NC_STUB uint32_t CCALL FileTimeToLocalFileTime_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL FileTimeToLocalFileTime_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import FileTimeToLocalFileTime\n");
@@ -527,7 +527,7 @@ NC_STUB uint32_t CCALL FileTimeToLocalFileTime_c(uint32_t a0, uint32_t a1)
 }
 
 /* FindFirstFileA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL FindFirstFileA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL FindFirstFileA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import FindFirstFileA\n");
@@ -535,7 +535,7 @@ NC_STUB uint32_t CCALL FindFirstFileA_c(uint32_t a0, uint32_t a1)
 }
 
 /* GetFileType (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetFileType_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetFileType_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetFileType\n");
@@ -543,7 +543,7 @@ NC_STUB uint32_t CCALL GetFileType_c(uint32_t a0)
 }
 
 /* DeleteFileA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL DeleteFileA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL DeleteFileA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import DeleteFileA\n");
@@ -551,7 +551,7 @@ NC_STUB uint32_t CCALL DeleteFileA_c(uint32_t a0)
 }
 
 /* MoveFileA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL MoveFileA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL MoveFileA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import MoveFileA\n");
@@ -559,7 +559,7 @@ NC_STUB uint32_t CCALL MoveFileA_c(uint32_t a0, uint32_t a1)
 }
 
 /* SetEnvironmentVariableA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL SetEnvironmentVariableA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL SetEnvironmentVariableA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import SetEnvironmentVariableA\n");
@@ -567,7 +567,7 @@ NC_STUB uint32_t CCALL SetEnvironmentVariableA_c(uint32_t a0, uint32_t a1)
 }
 
 /* SetCurrentDirectoryA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL SetCurrentDirectoryA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL SetCurrentDirectoryA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import SetCurrentDirectoryA\n");
@@ -575,7 +575,7 @@ NC_STUB uint32_t CCALL SetCurrentDirectoryA_c(uint32_t a0)
 }
 
 /* GetTimeZoneInformation (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetTimeZoneInformation_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetTimeZoneInformation_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetTimeZoneInformation\n");
@@ -583,7 +583,7 @@ NC_STUB uint32_t CCALL GetTimeZoneInformation_c(uint32_t a0)
 }
 
 /* GetSystemTime (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetSystemTime_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetSystemTime_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetSystemTime\n");
@@ -591,7 +591,7 @@ NC_STUB uint32_t CCALL GetSystemTime_c(uint32_t a0)
 }
 
 /* GetLocalTime (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetLocalTime_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetLocalTime_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetLocalTime\n");
@@ -599,7 +599,7 @@ NC_STUB uint32_t CCALL GetLocalTime_c(uint32_t a0)
 }
 
 /* HeapReAlloc (KERNEL32.dll) */
-NC_STUB uint32_t CCALL HeapReAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL HeapReAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import HeapReAlloc\n");
@@ -607,7 +607,7 @@ NC_STUB uint32_t CCALL HeapReAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2, uint
 }
 
 /* UnhandledExceptionFilter (KERNEL32.dll) */
-NC_STUB uint32_t CCALL UnhandledExceptionFilter_c(uint32_t a0)
+GAME_STUB uint32_t CCALL UnhandledExceptionFilter_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import UnhandledExceptionFilter\n");
@@ -615,7 +615,7 @@ NC_STUB uint32_t CCALL UnhandledExceptionFilter_c(uint32_t a0)
 }
 
 /* FreeEnvironmentStringsA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL FreeEnvironmentStringsA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL FreeEnvironmentStringsA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import FreeEnvironmentStringsA\n");
@@ -623,7 +623,7 @@ NC_STUB uint32_t CCALL FreeEnvironmentStringsA_c(uint32_t a0)
 }
 
 /* MultiByteToWideChar (KERNEL32.dll) */
-NC_STUB uint32_t CCALL MultiByteToWideChar_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
+GAME_STUB uint32_t CCALL MultiByteToWideChar_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     fprintf(stderr, "TODO import MultiByteToWideChar\n");
@@ -631,7 +631,7 @@ NC_STUB uint32_t CCALL MultiByteToWideChar_c(uint32_t a0, uint32_t a1, uint32_t 
 }
 
 /* FreeEnvironmentStringsW (KERNEL32.dll) */
-NC_STUB uint32_t CCALL FreeEnvironmentStringsW_c(uint32_t a0)
+GAME_STUB uint32_t CCALL FreeEnvironmentStringsW_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import FreeEnvironmentStringsW\n");
@@ -639,7 +639,7 @@ NC_STUB uint32_t CCALL FreeEnvironmentStringsW_c(uint32_t a0)
 }
 
 /* FreeResource (KERNEL32.dll) */
-NC_STUB uint32_t CCALL FreeResource_c(uint32_t a0)
+GAME_STUB uint32_t CCALL FreeResource_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import FreeResource\n");
@@ -647,14 +647,14 @@ NC_STUB uint32_t CCALL FreeResource_c(uint32_t a0)
 }
 
 /* GetEnvironmentStringsW (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetEnvironmentStringsW_c(void)
+GAME_STUB uint32_t CCALL GetEnvironmentStringsW_c(void)
 {
     fprintf(stderr, "TODO import GetEnvironmentStringsW\n");
     return 0;
 }
 
 /* WideCharToMultiByte (KERNEL32.dll) */
-NC_STUB uint32_t CCALL WideCharToMultiByte_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7)
+GAME_STUB uint32_t CCALL WideCharToMultiByte_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7;
     fprintf(stderr, "TODO import WideCharToMultiByte\n");
@@ -662,7 +662,7 @@ NC_STUB uint32_t CCALL WideCharToMultiByte_c(uint32_t a0, uint32_t a1, uint32_t 
 }
 
 /* GetCPInfo (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetCPInfo_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL GetCPInfo_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import GetCPInfo\n");
@@ -670,21 +670,21 @@ NC_STUB uint32_t CCALL GetCPInfo_c(uint32_t a0, uint32_t a1)
 }
 
 /* GetACP (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetACP_c(void)
+GAME_STUB uint32_t CCALL GetACP_c(void)
 {
     fprintf(stderr, "TODO import GetACP\n");
     return 0;
 }
 
 /* GetOEMCP (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetOEMCP_c(void)
+GAME_STUB uint32_t CCALL GetOEMCP_c(void)
 {
     fprintf(stderr, "TODO import GetOEMCP\n");
     return 0;
 }
 
 /* SetHandleCount (KERNEL32.dll) */
-NC_STUB uint32_t CCALL SetHandleCount_c(uint32_t a0)
+GAME_STUB uint32_t CCALL SetHandleCount_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import SetHandleCount\n");
@@ -692,7 +692,7 @@ NC_STUB uint32_t CCALL SetHandleCount_c(uint32_t a0)
 }
 
 /* GetStdHandle (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetStdHandle_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetStdHandle_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetStdHandle\n");
@@ -700,7 +700,7 @@ NC_STUB uint32_t CCALL GetStdHandle_c(uint32_t a0)
 }
 
 /* HeapDestroy (KERNEL32.dll) */
-NC_STUB uint32_t CCALL HeapDestroy_c(uint32_t a0)
+GAME_STUB uint32_t CCALL HeapDestroy_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import HeapDestroy\n");
@@ -708,7 +708,7 @@ NC_STUB uint32_t CCALL HeapDestroy_c(uint32_t a0)
 }
 
 /* HeapCreate (KERNEL32.dll) */
-NC_STUB uint32_t CCALL HeapCreate_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL HeapCreate_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import HeapCreate\n");
@@ -716,7 +716,7 @@ NC_STUB uint32_t CCALL HeapCreate_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* VirtualFree (KERNEL32.dll) */
-NC_STUB uint32_t CCALL VirtualFree_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL VirtualFree_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import VirtualFree\n");
@@ -724,7 +724,7 @@ NC_STUB uint32_t CCALL VirtualFree_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* WriteFile (KERNEL32.dll) */
-NC_STUB uint32_t CCALL WriteFile_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
+GAME_STUB uint32_t CCALL WriteFile_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4;
     fprintf(stderr, "TODO import WriteFile\n");
@@ -732,7 +732,7 @@ NC_STUB uint32_t CCALL WriteFile_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32
 }
 
 /* VirtualAlloc (KERNEL32.dll) */
-NC_STUB uint32_t CCALL VirtualAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL VirtualAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import VirtualAlloc\n");
@@ -740,7 +740,7 @@ NC_STUB uint32_t CCALL VirtualAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2, uin
 }
 
 /* GetStringTypeA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetStringTypeA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
+GAME_STUB uint32_t CCALL GetStringTypeA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4;
     fprintf(stderr, "TODO import GetStringTypeA\n");
@@ -748,7 +748,7 @@ NC_STUB uint32_t CCALL GetStringTypeA_c(uint32_t a0, uint32_t a1, uint32_t a2, u
 }
 
 /* GetStringTypeW (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetStringTypeW_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL GetStringTypeW_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import GetStringTypeW\n");
@@ -756,7 +756,7 @@ NC_STUB uint32_t CCALL GetStringTypeW_c(uint32_t a0, uint32_t a1, uint32_t a2, u
 }
 
 /* LCMapStringA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL LCMapStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
+GAME_STUB uint32_t CCALL LCMapStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     fprintf(stderr, "TODO import LCMapStringA\n");
@@ -764,7 +764,7 @@ NC_STUB uint32_t CCALL LCMapStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, uin
 }
 
 /* LCMapStringW (KERNEL32.dll) */
-NC_STUB uint32_t CCALL LCMapStringW_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
+GAME_STUB uint32_t CCALL LCMapStringW_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     fprintf(stderr, "TODO import LCMapStringW\n");
@@ -772,7 +772,7 @@ NC_STUB uint32_t CCALL LCMapStringW_c(uint32_t a0, uint32_t a1, uint32_t a2, uin
 }
 
 /* ReadFile (KERNEL32.dll) */
-NC_STUB uint32_t CCALL ReadFile_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
+GAME_STUB uint32_t CCALL ReadFile_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4;
     fprintf(stderr, "TODO import ReadFile\n");
@@ -780,7 +780,7 @@ NC_STUB uint32_t CCALL ReadFile_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_
 }
 
 /* GetFullPathNameA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetFullPathNameA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL GetFullPathNameA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import GetFullPathNameA\n");
@@ -788,7 +788,7 @@ NC_STUB uint32_t CCALL GetFullPathNameA_c(uint32_t a0, uint32_t a1, uint32_t a2,
 }
 
 /* SetEndOfFile (KERNEL32.dll) */
-NC_STUB uint32_t CCALL SetEndOfFile_c(uint32_t a0)
+GAME_STUB uint32_t CCALL SetEndOfFile_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import SetEndOfFile\n");
@@ -796,7 +796,7 @@ NC_STUB uint32_t CCALL SetEndOfFile_c(uint32_t a0)
 }
 
 /* SetFilePointer (KERNEL32.dll) */
-NC_STUB uint32_t CCALL SetFilePointer_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL SetFilePointer_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import SetFilePointer\n");
@@ -804,7 +804,7 @@ NC_STUB uint32_t CCALL SetFilePointer_c(uint32_t a0, uint32_t a1, uint32_t a2, u
 }
 
 /* SetStdHandle (KERNEL32.dll) */
-NC_STUB uint32_t CCALL SetStdHandle_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL SetStdHandle_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import SetStdHandle\n");
@@ -812,7 +812,7 @@ NC_STUB uint32_t CCALL SetStdHandle_c(uint32_t a0, uint32_t a1)
 }
 
 /* RaiseException (KERNEL32.dll) */
-NC_STUB uint32_t CCALL RaiseException_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL RaiseException_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import RaiseException\n");
@@ -820,7 +820,7 @@ NC_STUB uint32_t CCALL RaiseException_c(uint32_t a0, uint32_t a1, uint32_t a2, u
 }
 
 /* FlushFileBuffers (KERNEL32.dll) */
-NC_STUB uint32_t CCALL FlushFileBuffers_c(uint32_t a0)
+GAME_STUB uint32_t CCALL FlushFileBuffers_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import FlushFileBuffers\n");
@@ -828,7 +828,7 @@ NC_STUB uint32_t CCALL FlushFileBuffers_c(uint32_t a0)
 }
 
 /* GetFileAttributesA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetFileAttributesA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetFileAttributesA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetFileAttributesA\n");
@@ -836,7 +836,7 @@ NC_STUB uint32_t CCALL GetFileAttributesA_c(uint32_t a0)
 }
 
 /* GetCurrentProcessId (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetCurrentProcessId_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetCurrentProcessId_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetCurrentProcessId\n");
@@ -844,7 +844,7 @@ NC_STUB uint32_t CCALL GetCurrentProcessId_c(uint32_t a0)
 }
 
 /* SetUnhandledExceptionFilter (KERNEL32.dll) */
-NC_STUB uint32_t CCALL SetUnhandledExceptionFilter_c(uint32_t a0)
+GAME_STUB uint32_t CCALL SetUnhandledExceptionFilter_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import SetUnhandledExceptionFilter\n");
@@ -852,7 +852,7 @@ NC_STUB uint32_t CCALL SetUnhandledExceptionFilter_c(uint32_t a0)
 }
 
 /* IsBadReadPtr (KERNEL32.dll) */
-NC_STUB uint32_t CCALL IsBadReadPtr_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL IsBadReadPtr_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import IsBadReadPtr\n");
@@ -860,7 +860,7 @@ NC_STUB uint32_t CCALL IsBadReadPtr_c(uint32_t a0, uint32_t a1)
 }
 
 /* IsBadWritePtr (KERNEL32.dll) */
-NC_STUB uint32_t CCALL IsBadWritePtr_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL IsBadWritePtr_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import IsBadWritePtr\n");
@@ -868,7 +868,7 @@ NC_STUB uint32_t CCALL IsBadWritePtr_c(uint32_t a0, uint32_t a1)
 }
 
 /* IsBadCodePtr (KERNEL32.dll) */
-NC_STUB uint32_t CCALL IsBadCodePtr_c(uint32_t a0)
+GAME_STUB uint32_t CCALL IsBadCodePtr_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import IsBadCodePtr\n");
@@ -876,7 +876,7 @@ NC_STUB uint32_t CCALL IsBadCodePtr_c(uint32_t a0)
 }
 
 /* CompareStringA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL CompareStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
+GAME_STUB uint32_t CCALL CompareStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     fprintf(stderr, "TODO import CompareStringA\n");
@@ -884,7 +884,7 @@ NC_STUB uint32_t CCALL CompareStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, u
 }
 
 /* CompareStringW (KERNEL32.dll) */
-NC_STUB uint32_t CCALL CompareStringW_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
+GAME_STUB uint32_t CCALL CompareStringW_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     fprintf(stderr, "TODO import CompareStringW\n");
@@ -892,7 +892,7 @@ NC_STUB uint32_t CCALL CompareStringW_c(uint32_t a0, uint32_t a1, uint32_t a2, u
 }
 
 /* SetConsoleCtrlHandler (KERNEL32.dll) */
-NC_STUB uint32_t CCALL SetConsoleCtrlHandler_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL SetConsoleCtrlHandler_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import SetConsoleCtrlHandler\n");
@@ -900,7 +900,7 @@ NC_STUB uint32_t CCALL SetConsoleCtrlHandler_c(uint32_t a0, uint32_t a1)
 }
 
 /* Sleep (KERNEL32.dll) */
-NC_STUB uint32_t CCALL Sleep_c(uint32_t a0)
+GAME_STUB uint32_t CCALL Sleep_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import Sleep\n");
@@ -908,7 +908,7 @@ NC_STUB uint32_t CCALL Sleep_c(uint32_t a0)
 }
 
 /* GetModuleFileNameA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetModuleFileNameA_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL GetModuleFileNameA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import GetModuleFileNameA\n");
@@ -916,14 +916,14 @@ NC_STUB uint32_t CCALL GetModuleFileNameA_c(uint32_t a0, uint32_t a1, uint32_t a
 }
 
 /* GetLastError (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetLastError_c(void)
+GAME_STUB uint32_t CCALL GetLastError_c(void)
 {
     fprintf(stderr, "TODO import GetLastError\n");
     return 0;
 }
 
 /* RtlUnwind (KERNEL32.dll) */
-NC_STUB uint32_t CCALL RtlUnwind_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL RtlUnwind_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import RtlUnwind\n");
@@ -931,7 +931,7 @@ NC_STUB uint32_t CCALL RtlUnwind_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32
 }
 
 /* LockResource (KERNEL32.dll) */
-NC_STUB uint32_t CCALL LockResource_c(uint32_t a0)
+GAME_STUB uint32_t CCALL LockResource_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import LockResource\n");
@@ -939,7 +939,7 @@ NC_STUB uint32_t CCALL LockResource_c(uint32_t a0)
 }
 
 /* FindClose (KERNEL32.dll) */
-NC_STUB uint32_t CCALL FindClose_c(uint32_t a0)
+GAME_STUB uint32_t CCALL FindClose_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import FindClose\n");
@@ -947,7 +947,7 @@ NC_STUB uint32_t CCALL FindClose_c(uint32_t a0)
 }
 
 /* GetModuleHandleA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetModuleHandleA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetModuleHandleA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetModuleHandleA\n");
@@ -955,7 +955,7 @@ NC_STUB uint32_t CCALL GetModuleHandleA_c(uint32_t a0)
 }
 
 /* GetStartupInfoA (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetStartupInfoA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetStartupInfoA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetStartupInfoA\n");
@@ -963,14 +963,14 @@ NC_STUB uint32_t CCALL GetStartupInfoA_c(uint32_t a0)
 }
 
 /* GetEnvironmentStrings (KERNEL32.dll) */
-NC_STUB uint32_t CCALL GetEnvironmentStrings_c(void)
+GAME_STUB uint32_t CCALL GetEnvironmentStrings_c(void)
 {
     fprintf(stderr, "TODO import GetEnvironmentStrings\n");
     return 0;
 }
 
 /* ScreenToClient (USER32.dll) */
-NC_STUB uint32_t CCALL ScreenToClient_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL ScreenToClient_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import ScreenToClient\n");
@@ -978,7 +978,7 @@ NC_STUB uint32_t CCALL ScreenToClient_c(uint32_t a0, uint32_t a1)
 }
 
 /* RegisterWindowMessageA (USER32.dll) */
-NC_STUB uint32_t CCALL RegisterWindowMessageA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL RegisterWindowMessageA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import RegisterWindowMessageA\n");
@@ -986,7 +986,7 @@ NC_STUB uint32_t CCALL RegisterWindowMessageA_c(uint32_t a0)
 }
 
 /* GetSystemMetrics (USER32.dll) */
-NC_STUB uint32_t CCALL GetSystemMetrics_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetSystemMetrics_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetSystemMetrics\n");
@@ -994,7 +994,7 @@ NC_STUB uint32_t CCALL GetSystemMetrics_c(uint32_t a0)
 }
 
 /* GetDC (USER32.dll) */
-NC_STUB uint32_t CCALL GetDC_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetDC_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetDC\n");
@@ -1002,7 +1002,7 @@ NC_STUB uint32_t CCALL GetDC_c(uint32_t a0)
 }
 
 /* UpdateWindow (USER32.dll) */
-NC_STUB uint32_t CCALL UpdateWindow_c(uint32_t a0)
+GAME_STUB uint32_t CCALL UpdateWindow_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import UpdateWindow\n");
@@ -1010,7 +1010,7 @@ NC_STUB uint32_t CCALL UpdateWindow_c(uint32_t a0)
 }
 
 /* ShowWindow (USER32.dll) */
-NC_STUB uint32_t CCALL ShowWindow_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL ShowWindow_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import ShowWindow\n");
@@ -1018,7 +1018,7 @@ NC_STUB uint32_t CCALL ShowWindow_c(uint32_t a0, uint32_t a1)
 }
 
 /* CreateWindowExA (USER32.dll) */
-NC_STUB uint32_t CCALL CreateWindowExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, uint32_t a9, uint32_t a10, uint32_t a11)
+GAME_STUB uint32_t CCALL CreateWindowExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, uint32_t a9, uint32_t a10, uint32_t a11)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11;
     fprintf(stderr, "TODO import CreateWindowExA\n");
@@ -1026,7 +1026,7 @@ NC_STUB uint32_t CCALL CreateWindowExA_c(uint32_t a0, uint32_t a1, uint32_t a2, 
 }
 
 /* RegisterClassA (USER32.dll) */
-NC_STUB uint32_t CCALL RegisterClassA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL RegisterClassA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import RegisterClassA\n");
@@ -1034,7 +1034,7 @@ NC_STUB uint32_t CCALL RegisterClassA_c(uint32_t a0)
 }
 
 /* LoadCursorA (USER32.dll) */
-NC_STUB uint32_t CCALL LoadCursorA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL LoadCursorA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import LoadCursorA\n");
@@ -1042,7 +1042,7 @@ NC_STUB uint32_t CCALL LoadCursorA_c(uint32_t a0, uint32_t a1)
 }
 
 /* LoadIconA (USER32.dll) */
-NC_STUB uint32_t CCALL LoadIconA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL LoadIconA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import LoadIconA\n");
@@ -1050,7 +1050,7 @@ NC_STUB uint32_t CCALL LoadIconA_c(uint32_t a0, uint32_t a1)
 }
 
 /* TranslateMessage (USER32.dll) */
-NC_STUB uint32_t CCALL TranslateMessage_c(uint32_t a0)
+GAME_STUB uint32_t CCALL TranslateMessage_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import TranslateMessage\n");
@@ -1058,7 +1058,7 @@ NC_STUB uint32_t CCALL TranslateMessage_c(uint32_t a0)
 }
 
 /* DispatchMessageA (USER32.dll) */
-NC_STUB uint32_t CCALL DispatchMessageA_c(uint32_t a0)
+GAME_STUB uint32_t CCALL DispatchMessageA_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import DispatchMessageA\n");
@@ -1066,7 +1066,7 @@ NC_STUB uint32_t CCALL DispatchMessageA_c(uint32_t a0)
 }
 
 /* TranslateAcceleratorA (USER32.dll) */
-NC_STUB uint32_t CCALL TranslateAcceleratorA_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL TranslateAcceleratorA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import TranslateAcceleratorA\n");
@@ -1074,7 +1074,7 @@ NC_STUB uint32_t CCALL TranslateAcceleratorA_c(uint32_t a0, uint32_t a1, uint32_
 }
 
 /* PeekMessageA (USER32.dll) */
-NC_STUB uint32_t CCALL PeekMessageA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
+GAME_STUB uint32_t CCALL PeekMessageA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4;
     fprintf(stderr, "TODO import PeekMessageA\n");
@@ -1082,7 +1082,7 @@ NC_STUB uint32_t CCALL PeekMessageA_c(uint32_t a0, uint32_t a1, uint32_t a2, uin
 }
 
 /* SetWindowPos (USER32.dll) */
-NC_STUB uint32_t CCALL SetWindowPos_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6)
+GAME_STUB uint32_t CCALL SetWindowPos_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
     fprintf(stderr, "TODO import SetWindowPos\n");
@@ -1090,7 +1090,7 @@ NC_STUB uint32_t CCALL SetWindowPos_c(uint32_t a0, uint32_t a1, uint32_t a2, uin
 }
 
 /* SetWindowLongA (USER32.dll) */
-NC_STUB uint32_t CCALL SetWindowLongA_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL SetWindowLongA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import SetWindowLongA\n");
@@ -1098,7 +1098,7 @@ NC_STUB uint32_t CCALL SetWindowLongA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* SetWindowTextA (USER32.dll) */
-NC_STUB uint32_t CCALL SetWindowTextA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL SetWindowTextA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import SetWindowTextA\n");
@@ -1106,7 +1106,7 @@ NC_STUB uint32_t CCALL SetWindowTextA_c(uint32_t a0, uint32_t a1)
 }
 
 /* GetWindowTextA (USER32.dll) */
-NC_STUB uint32_t CCALL GetWindowTextA_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL GetWindowTextA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import GetWindowTextA\n");
@@ -1114,7 +1114,7 @@ NC_STUB uint32_t CCALL GetWindowTextA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* GetClassNameA (USER32.dll) */
-NC_STUB uint32_t CCALL GetClassNameA_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL GetClassNameA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import GetClassNameA\n");
@@ -1122,7 +1122,7 @@ NC_STUB uint32_t CCALL GetClassNameA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* EnumWindows (USER32.dll) */
-NC_STUB uint32_t CCALL EnumWindows_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL EnumWindows_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import EnumWindows\n");
@@ -1130,7 +1130,7 @@ NC_STUB uint32_t CCALL EnumWindows_c(uint32_t a0, uint32_t a1)
 }
 
 /* KillTimer (USER32.dll) */
-NC_STUB uint32_t CCALL KillTimer_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL KillTimer_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import KillTimer\n");
@@ -1138,7 +1138,7 @@ NC_STUB uint32_t CCALL KillTimer_c(uint32_t a0, uint32_t a1)
 }
 
 /* SetTimer (USER32.dll) */
-NC_STUB uint32_t CCALL SetTimer_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL SetTimer_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import SetTimer\n");
@@ -1146,7 +1146,7 @@ NC_STUB uint32_t CCALL SetTimer_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_
 }
 
 /* GetAsyncKeyState (USER32.dll) */
-NC_STUB uint32_t CCALL GetAsyncKeyState_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL GetAsyncKeyState_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import GetAsyncKeyState\n");
@@ -1154,7 +1154,7 @@ NC_STUB uint32_t CCALL GetAsyncKeyState_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* ShowCursor (USER32.dll) */
-NC_STUB uint32_t CCALL ShowCursor_c(uint32_t a0)
+GAME_STUB uint32_t CCALL ShowCursor_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import ShowCursor\n");
@@ -1162,7 +1162,7 @@ NC_STUB uint32_t CCALL ShowCursor_c(uint32_t a0)
 }
 
 /* GetCursorPos (USER32.dll) */
-NC_STUB uint32_t CCALL GetCursorPos_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetCursorPos_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetCursorPos\n");
@@ -1170,7 +1170,7 @@ NC_STUB uint32_t CCALL GetCursorPos_c(uint32_t a0)
 }
 
 /* SetCursorPos (USER32.dll) */
-NC_STUB uint32_t CCALL SetCursorPos_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL SetCursorPos_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import SetCursorPos\n");
@@ -1178,7 +1178,7 @@ NC_STUB uint32_t CCALL SetCursorPos_c(uint32_t a0, uint32_t a1)
 }
 
 /* ClientToScreen (USER32.dll) */
-NC_STUB uint32_t CCALL ClientToScreen_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL ClientToScreen_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import ClientToScreen\n");
@@ -1186,7 +1186,7 @@ NC_STUB uint32_t CCALL ClientToScreen_c(uint32_t a0, uint32_t a1)
 }
 
 /* GetKeyboardState (USER32.dll) */
-NC_STUB uint32_t CCALL GetKeyboardState_c(uint32_t a0)
+GAME_STUB uint32_t CCALL GetKeyboardState_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import GetKeyboardState\n");
@@ -1194,7 +1194,7 @@ NC_STUB uint32_t CCALL GetKeyboardState_c(uint32_t a0)
 }
 
 /* DestroyAcceleratorTable (USER32.dll) */
-NC_STUB uint32_t CCALL DestroyAcceleratorTable_c(uint32_t a0)
+GAME_STUB uint32_t CCALL DestroyAcceleratorTable_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import DestroyAcceleratorTable\n");
@@ -1202,7 +1202,7 @@ NC_STUB uint32_t CCALL DestroyAcceleratorTable_c(uint32_t a0)
 }
 
 /* MessageBeep (USER32.dll) */
-NC_STUB uint32_t CCALL MessageBeep_c(uint32_t a0)
+GAME_STUB uint32_t CCALL MessageBeep_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import MessageBeep\n");
@@ -1210,7 +1210,7 @@ NC_STUB uint32_t CCALL MessageBeep_c(uint32_t a0)
 }
 
 /* CharToOemA (USER32.dll) */
-NC_STUB uint32_t CCALL CharToOemA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL CharToOemA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import CharToOemA\n");
@@ -1218,7 +1218,7 @@ NC_STUB uint32_t CCALL CharToOemA_c(uint32_t a0, uint32_t a1)
 }
 
 /* CreateAcceleratorTableA (USER32.dll) */
-NC_STUB uint32_t CCALL CreateAcceleratorTableA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL CreateAcceleratorTableA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import CreateAcceleratorTableA\n");
@@ -1226,7 +1226,7 @@ NC_STUB uint32_t CCALL CreateAcceleratorTableA_c(uint32_t a0, uint32_t a1)
 }
 
 /* ReleaseDC (USER32.dll) */
-NC_STUB uint32_t CCALL ReleaseDC_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL ReleaseDC_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import ReleaseDC\n");
@@ -1234,7 +1234,7 @@ NC_STUB uint32_t CCALL ReleaseDC_c(uint32_t a0, uint32_t a1)
 }
 
 /* PostQuitMessage (USER32.dll) */
-NC_STUB uint32_t CCALL PostQuitMessage_c(uint32_t a0)
+GAME_STUB uint32_t CCALL PostQuitMessage_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import PostQuitMessage\n");
@@ -1242,7 +1242,7 @@ NC_STUB uint32_t CCALL PostQuitMessage_c(uint32_t a0)
 }
 
 /* DefWindowProcA (USER32.dll) */
-NC_STUB uint32_t CCALL DefWindowProcA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL DefWindowProcA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import DefWindowProcA\n");
@@ -1250,7 +1250,7 @@ NC_STUB uint32_t CCALL DefWindowProcA_c(uint32_t a0, uint32_t a1, uint32_t a2, u
 }
 
 /* InvalidateRgn (USER32.dll) */
-NC_STUB uint32_t CCALL InvalidateRgn_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL InvalidateRgn_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import InvalidateRgn\n");
@@ -1258,7 +1258,7 @@ NC_STUB uint32_t CCALL InvalidateRgn_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* ValidateRgn (USER32.dll) */
-NC_STUB uint32_t CCALL ValidateRgn_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL ValidateRgn_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import ValidateRgn\n");
@@ -1266,7 +1266,7 @@ NC_STUB uint32_t CCALL ValidateRgn_c(uint32_t a0, uint32_t a1)
 }
 
 /* GetUpdateRgn (USER32.dll) */
-NC_STUB uint32_t CCALL GetUpdateRgn_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL GetUpdateRgn_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import GetUpdateRgn\n");
@@ -1274,7 +1274,7 @@ NC_STUB uint32_t CCALL GetUpdateRgn_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* GetUpdateRect (USER32.dll) */
-NC_STUB uint32_t CCALL GetUpdateRect_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL GetUpdateRect_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import GetUpdateRect\n");
@@ -1282,7 +1282,7 @@ NC_STUB uint32_t CCALL GetUpdateRect_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* MessageBoxA (USER32.dll) */
-NC_STUB uint32_t CCALL MessageBoxA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL MessageBoxA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import MessageBoxA\n");
@@ -1290,7 +1290,7 @@ NC_STUB uint32_t CCALL MessageBoxA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint
 }
 
 /* GetRegionData (GDI32.dll) */
-NC_STUB uint32_t CCALL GetRegionData_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL GetRegionData_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import GetRegionData\n");
@@ -1298,7 +1298,7 @@ NC_STUB uint32_t CCALL GetRegionData_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* GetSystemPaletteEntries (GDI32.dll) */
-NC_STUB uint32_t CCALL GetSystemPaletteEntries_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL GetSystemPaletteEntries_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import GetSystemPaletteEntries\n");
@@ -1306,7 +1306,7 @@ NC_STUB uint32_t CCALL GetSystemPaletteEntries_c(uint32_t a0, uint32_t a1, uint3
 }
 
 /* GetDeviceCaps (GDI32.dll) */
-NC_STUB uint32_t CCALL GetDeviceCaps_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL GetDeviceCaps_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import GetDeviceCaps\n");
@@ -1314,7 +1314,7 @@ NC_STUB uint32_t CCALL GetDeviceCaps_c(uint32_t a0, uint32_t a1)
 }
 
 /* DeleteObject (GDI32.dll) */
-NC_STUB uint32_t CCALL DeleteObject_c(uint32_t a0)
+GAME_STUB uint32_t CCALL DeleteObject_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import DeleteObject\n");
@@ -1322,7 +1322,7 @@ NC_STUB uint32_t CCALL DeleteObject_c(uint32_t a0)
 }
 
 /* CreateRectRgn (GDI32.dll) */
-NC_STUB uint32_t CCALL CreateRectRgn_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL CreateRectRgn_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import CreateRectRgn\n");
@@ -1330,7 +1330,7 @@ NC_STUB uint32_t CCALL CreateRectRgn_c(uint32_t a0, uint32_t a1, uint32_t a2, ui
 }
 
 /* RegEnumKeyA (ADVAPI32.dll) */
-NC_STUB uint32_t CCALL RegEnumKeyA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+GAME_STUB uint32_t CCALL RegEnumKeyA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
     fprintf(stderr, "TODO import RegEnumKeyA\n");
@@ -1338,7 +1338,7 @@ NC_STUB uint32_t CCALL RegEnumKeyA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint
 }
 
 /* RegQueryValueExA (ADVAPI32.dll) */
-NC_STUB uint32_t CCALL RegQueryValueExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
+GAME_STUB uint32_t CCALL RegQueryValueExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     fprintf(stderr, "TODO import RegQueryValueExA\n");
@@ -1346,7 +1346,7 @@ NC_STUB uint32_t CCALL RegQueryValueExA_c(uint32_t a0, uint32_t a1, uint32_t a2,
 }
 
 /* RegSetValueExA (ADVAPI32.dll) */
-NC_STUB uint32_t CCALL RegSetValueExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
+GAME_STUB uint32_t CCALL RegSetValueExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     fprintf(stderr, "TODO import RegSetValueExA\n");
@@ -1354,7 +1354,7 @@ NC_STUB uint32_t CCALL RegSetValueExA_c(uint32_t a0, uint32_t a1, uint32_t a2, u
 }
 
 /* RegDeleteKeyA (ADVAPI32.dll) */
-NC_STUB uint32_t CCALL RegDeleteKeyA_c(uint32_t a0, uint32_t a1)
+GAME_STUB uint32_t CCALL RegDeleteKeyA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     fprintf(stderr, "TODO import RegDeleteKeyA\n");
@@ -1362,7 +1362,7 @@ NC_STUB uint32_t CCALL RegDeleteKeyA_c(uint32_t a0, uint32_t a1)
 }
 
 /* RegFlushKey (ADVAPI32.dll) */
-NC_STUB uint32_t CCALL RegFlushKey_c(uint32_t a0)
+GAME_STUB uint32_t CCALL RegFlushKey_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import RegFlushKey\n");
@@ -1370,7 +1370,7 @@ NC_STUB uint32_t CCALL RegFlushKey_c(uint32_t a0)
 }
 
 /* RegCloseKey (ADVAPI32.dll) */
-NC_STUB uint32_t CCALL RegCloseKey_c(uint32_t a0)
+GAME_STUB uint32_t CCALL RegCloseKey_c(uint32_t a0)
 {
     (void)a0;
     fprintf(stderr, "TODO import RegCloseKey\n");
@@ -1378,7 +1378,7 @@ NC_STUB uint32_t CCALL RegCloseKey_c(uint32_t a0)
 }
 
 /* RegCreateKeyA (ADVAPI32.dll) */
-NC_STUB uint32_t CCALL RegCreateKeyA_c(uint32_t a0, uint32_t a1, uint32_t a2)
+GAME_STUB uint32_t CCALL RegCreateKeyA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     (void)a0; (void)a1; (void)a2;
     fprintf(stderr, "TODO import RegCreateKeyA\n");
@@ -1386,7 +1386,7 @@ NC_STUB uint32_t CCALL RegCreateKeyA_c(uint32_t a0, uint32_t a1, uint32_t a2)
 }
 
 /* RegOpenKeyExA (ADVAPI32.dll) */
-NC_STUB uint32_t CCALL RegOpenKeyExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
+GAME_STUB uint32_t CCALL RegOpenKeyExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4;
     fprintf(stderr, "TODO import RegOpenKeyExA\n");

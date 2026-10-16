@@ -3,8 +3,8 @@
  *  Generated: 2026-10-15
  */
 
-#if !defined(_WINAPI_NC_H_INCLUDED_)
-#define _WINAPI_NC_H_INCLUDED_
+#if !defined(_WINAPI_GAME_H_INCLUDED_)
+#define _WINAPI_GAME_H_INCLUDED_
 
 #include "platform.h"
 #include <stdint.h>

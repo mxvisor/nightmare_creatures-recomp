@@ -1,66 +1,12 @@
 ;;
-;;  NC Win32 import bridges, generated from the original NC.EXE import
-;;  table (argc from the MinGW x86 headers). Each proc pops its stdcall
-;;  arguments before returning into the emulated caller.
-;;  Generated: 2026-10-15
+;;  Nightmare Creatures Win32 import bridges, generated from the import table of NC.EXE
+;;  (argc from the MinGW x86 headers) by SR-SDK/tools/gen_import_shim.py.
+;;  Each proc pops its stdcall arguments before returning into the emulated caller.
+;;  Generated: 2026-10-16
 ;;
 
 include llasm.llinc
 include Game-asm-calls.llinc
-
-; Call_Asm_Stack10 is not in Game-asm-calls.llinc. Same shape as the others.
-macro Call_Asm_Stack10 proc_name
-    add tmp0, esp, 4
-    load tmp0, tmp0, 4
-    add tmp1, esp, 4 + 1*4
-    load tmp1, tmp1, 4
-    add tmp2, esp, 4 + 2*4
-    load tmp2, tmp2, 4
-    add tmp3, esp, 4 + 3*4
-    load tmp3, tmp3, 4
-    add tmp4, esp, 4 + 4*4
-    load tmp4, tmp4, 4
-    add tmp5, esp, 4 + 5*4
-    load tmp5, tmp5, 4
-    add tmp6, esp, 4 + 6*4
-    load tmp6, tmp6, 4
-    add tmp7, esp, 4 + 7*4
-    load tmp7, tmp7, 4
-    add tmp8, esp, 4 + 8*4
-    load tmp8, tmp8, 4
-    add tmp9, esp, 4 + 9*4
-    load tmp9, tmp9, 4
-    call \proc_name tmp0, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7, tmp8, tmp9
-    mov eax, tmp0
-endm
-
-; Call_Asm_Stack11 is not in Game-asm-calls.llinc. Same shape as the others.
-macro Call_Asm_Stack11 proc_name
-    add tmp0, esp, 4
-    load tmp0, tmp0, 4
-    add tmp1, esp, 4 + 1*4
-    load tmp1, tmp1, 4
-    add tmp2, esp, 4 + 2*4
-    load tmp2, tmp2, 4
-    add tmp3, esp, 4 + 3*4
-    load tmp3, tmp3, 4
-    add tmp4, esp, 4 + 4*4
-    load tmp4, tmp4, 4
-    add tmp5, esp, 4 + 5*4
-    load tmp5, tmp5, 4
-    add tmp6, esp, 4 + 6*4
-    load tmp6, tmp6, 4
-    add tmp7, esp, 4 + 7*4
-    load tmp7, tmp7, 4
-    add tmp8, esp, 4 + 8*4
-    load tmp8, tmp8, 4
-    add tmp9, esp, 4 + 9*4
-    load tmp9, tmp9, 4
-    add tmp10, esp, 4 + 10*4
-    load tmp10, tmp10, 4
-    call \proc_name tmp0, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7, tmp8, tmp9, tmp10
-    mov eax, tmp0
-endm
 
 ; (DINPUT.dll)
 func DirectInputCreateA_c a0, a1, a2, a3
