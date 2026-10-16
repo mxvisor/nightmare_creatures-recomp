@@ -16,8 +16,8 @@ Libraries
 ---------
 
 The libraries the game needs are in this archive: SDL2.dll (sdl2-compat,
-which runs on SDL3.dll), SDL3.dll, SDL2_mixer.dll and
-libwinpthread-1.dll. Keep them beside nightmare-creatures.exe.
+which runs on SDL3.dll), SDL3.dll and SDL2_mixer.dll.
+Keep them beside nightmare-creatures.exe.
 
 
 What is in this archive
