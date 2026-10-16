@@ -44,10 +44,19 @@ define OF 0x0800
 define IF 0x0200
 define DF 0x0400
 
+; the game's .text uses x87 (llasm_float), repne scasb (llasm_scas), one repe
+; cmpsb (llasm_cmps), unaligned/special-case moves as calls (llasm_movmem) and
+; fs dword access (llasm_fs_mem, which needs X86_ReadFsDword/X86_WriteFsDword
+; from the game)
+include llasm_cmps.llinc
 include llasm_divide.llinc
+include llasm_float.llinc
+include llasm_fs_mem.llinc
 include llasm_inout.llinc
 include llasm_int.llinc
+include llasm_movmem.llinc
 include llasm_movs.llinc
 include llasm_pushx.llinc
+include llasm_scas.llinc
 include llasm_stos.llinc
 include llasm_xti.llinc

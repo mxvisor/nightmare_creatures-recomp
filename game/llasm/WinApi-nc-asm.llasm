@@ -1,0 +1,1783 @@
+;;
+;;  NC Win32 import bridges, generated from the original NC.EXE import
+;;  table (argc from the MinGW x86 headers). Each proc pops its stdcall
+;;  arguments before returning into the emulated caller.
+;;  Generated: 2026-10-15
+;;
+
+include llasm.llinc
+include Game-asm-calls.llinc
+
+; Call_Asm_Stack10 is not in Game-asm-calls.llinc. Same shape as the others.
+macro Call_Asm_Stack10 proc_name
+    add tmp0, esp, 4
+    load tmp0, tmp0, 4
+    add tmp1, esp, 4 + 1*4
+    load tmp1, tmp1, 4
+    add tmp2, esp, 4 + 2*4
+    load tmp2, tmp2, 4
+    add tmp3, esp, 4 + 3*4
+    load tmp3, tmp3, 4
+    add tmp4, esp, 4 + 4*4
+    load tmp4, tmp4, 4
+    add tmp5, esp, 4 + 5*4
+    load tmp5, tmp5, 4
+    add tmp6, esp, 4 + 6*4
+    load tmp6, tmp6, 4
+    add tmp7, esp, 4 + 7*4
+    load tmp7, tmp7, 4
+    add tmp8, esp, 4 + 8*4
+    load tmp8, tmp8, 4
+    add tmp9, esp, 4 + 9*4
+    load tmp9, tmp9, 4
+    call \proc_name tmp0, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7, tmp8, tmp9
+    mov eax, tmp0
+endm
+
+; Call_Asm_Stack11 is not in Game-asm-calls.llinc. Same shape as the others.
+macro Call_Asm_Stack11 proc_name
+    add tmp0, esp, 4
+    load tmp0, tmp0, 4
+    add tmp1, esp, 4 + 1*4
+    load tmp1, tmp1, 4
+    add tmp2, esp, 4 + 2*4
+    load tmp2, tmp2, 4
+    add tmp3, esp, 4 + 3*4
+    load tmp3, tmp3, 4
+    add tmp4, esp, 4 + 4*4
+    load tmp4, tmp4, 4
+    add tmp5, esp, 4 + 5*4
+    load tmp5, tmp5, 4
+    add tmp6, esp, 4 + 6*4
+    load tmp6, tmp6, 4
+    add tmp7, esp, 4 + 7*4
+    load tmp7, tmp7, 4
+    add tmp8, esp, 4 + 8*4
+    load tmp8, tmp8, 4
+    add tmp9, esp, 4 + 9*4
+    load tmp9, tmp9, 4
+    add tmp10, esp, 4 + 10*4
+    load tmp10, tmp10, 4
+    call \proc_name tmp0, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7, tmp8, tmp9, tmp10
+    mov eax, tmp0
+endm
+
+; (DINPUT.dll)
+func DirectInputCreateA_c a0, a1, a2, a3
+proc DirectInputCreateA_asm2c public
+
+        Call_Asm_Stack4 DirectInputCreateA_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure DirectInputCreateA_asm2c
+
+; (WINMM.dll)
+func joyConfigChanged_c a0
+proc joyConfigChanged_asm2c public
+
+        Call_Asm_Stack1 joyConfigChanged_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure joyConfigChanged_asm2c
+
+; (WINMM.dll)
+func joyGetDevCapsA_c a0, a1, a2
+proc joyGetDevCapsA_asm2c public
+
+        Call_Asm_Stack3 joyGetDevCapsA_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure joyGetDevCapsA_asm2c
+
+; (WINMM.dll)
+func joyGetPosEx_c a0, a1
+proc joyGetPosEx_asm2c public
+
+        Call_Asm_Stack2 joyGetPosEx_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure joyGetPosEx_asm2c
+
+; (WINMM.dll)
+func mciSendStringA_c a0, a1, a2, a3
+proc mciSendStringA_asm2c public
+
+        Call_Asm_Stack4 mciSendStringA_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure mciSendStringA_asm2c
+
+; (WINMM.dll)
+func mciGetErrorStringA_c a0, a1, a2
+proc mciGetErrorStringA_asm2c public
+
+        Call_Asm_Stack3 mciGetErrorStringA_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure mciGetErrorStringA_asm2c
+
+; (DDRAW.dll)
+func DirectDrawCreate_c a0, a1, a2
+proc DirectDrawCreate_asm2c public
+
+        Call_Asm_Stack3 DirectDrawCreate_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure DirectDrawCreate_asm2c
+
+; (DDRAW.dll)
+func DirectDrawEnumerateA_c a0, a1
+proc DirectDrawEnumerateA_asm2c public
+
+        Call_Asm_Stack2 DirectDrawEnumerateA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure DirectDrawEnumerateA_asm2c
+
+; (DSOUND.dll)
+func DirectSoundCreate_c a0, a1, a2
+proc DirectSoundCreate_asm2c public
+
+        Call_Asm_Stack3 DirectSoundCreate_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure DirectSoundCreate_asm2c
+
+; (KERNEL32.dll)
+func GetCurrentProcess_c a0
+proc GetCurrentProcess_asm2c public
+
+        Call_Asm_Stack1 GetCurrentProcess_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetCurrentProcess_asm2c
+
+; (KERNEL32.dll)
+func WaitForSingleObject_c a0, a1
+proc WaitForSingleObject_asm2c public
+
+        Call_Asm_Stack2 WaitForSingleObject_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure WaitForSingleObject_asm2c
+
+; (KERNEL32.dll)
+func GetProfileStringA_c a0, a1, a2, a3, a4
+proc GetProfileStringA_asm2c public
+
+        Call_Asm_Stack5 GetProfileStringA_c
+
+        Call_Asm_Return 5
+
+endp ; end procedure GetProfileStringA_asm2c
+
+; (KERNEL32.dll)
+func SetThreadPriority_c a0, a1
+proc SetThreadPriority_asm2c public
+
+        Call_Asm_Stack2 SetThreadPriority_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure SetThreadPriority_asm2c
+
+; (KERNEL32.dll)
+func SetPriorityClass_c a0, a1
+proc SetPriorityClass_asm2c public
+
+        Call_Asm_Stack2 SetPriorityClass_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure SetPriorityClass_asm2c
+
+; (KERNEL32.dll)
+func CreateThread_c a0, a1, a2, a3, a4, a5
+proc CreateThread_asm2c public
+
+        Call_Asm_Stack6 CreateThread_c
+
+        Call_Asm_Return 6
+
+endp ; end procedure CreateThread_asm2c
+
+; (KERNEL32.dll)
+func CreateSemaphoreA_c a0, a1, a2, a3
+proc CreateSemaphoreA_asm2c public
+
+        Call_Asm_Stack4 CreateSemaphoreA_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure CreateSemaphoreA_asm2c
+
+; (KERNEL32.dll)
+func GetThreadPriority_c a0
+proc GetThreadPriority_asm2c public
+
+        Call_Asm_Stack1 GetThreadPriority_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetThreadPriority_asm2c
+
+; (KERNEL32.dll)
+func GetCurrentThread_c a0
+proc GetCurrentThread_asm2c public
+
+        Call_Asm_Stack1 GetCurrentThread_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetCurrentThread_asm2c
+
+; (KERNEL32.dll)
+func SuspendThread_c a0
+proc SuspendThread_asm2c public
+
+        Call_Asm_Stack1 SuspendThread_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure SuspendThread_asm2c
+
+; (KERNEL32.dll)
+func ReleaseSemaphore_c a0, a1, a2
+proc ReleaseSemaphore_asm2c public
+
+        Call_Asm_Stack3 ReleaseSemaphore_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure ReleaseSemaphore_asm2c
+
+; (KERNEL32.dll)
+func MapViewOfFile_c a0, a1, a2, a3, a4
+proc MapViewOfFile_asm2c public
+
+        Call_Asm_Stack5 MapViewOfFile_c
+
+        Call_Asm_Return 5
+
+endp ; end procedure MapViewOfFile_asm2c
+
+; (KERNEL32.dll)
+func CreateFileMappingA_c a0, a1, a2, a3, a4, a5
+proc CreateFileMappingA_asm2c public
+
+        Call_Asm_Stack6 CreateFileMappingA_c
+
+        Call_Asm_Return 6
+
+endp ; end procedure CreateFileMappingA_asm2c
+
+; (KERNEL32.dll)
+func CreateFileA_c a0, a1, a2, a3, a4, a5, a6
+proc CreateFileA_asm2c public
+
+        Call_Asm_Stack7 CreateFileA_c
+
+        Call_Asm_Return 7
+
+endp ; end procedure CreateFileA_asm2c
+
+; (KERNEL32.dll)
+func LocalAlloc_c a0, a1
+proc LocalAlloc_asm2c public
+
+        Call_Asm_Stack2 LocalAlloc_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure LocalAlloc_asm2c
+
+; (KERNEL32.dll)
+func LocalFree_c a0
+proc LocalFree_asm2c public
+
+        Call_Asm_Stack1 LocalFree_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure LocalFree_asm2c
+
+; (KERNEL32.dll)
+func CloseHandle_c a0
+proc CloseHandle_asm2c public
+
+        Call_Asm_Stack1 CloseHandle_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure CloseHandle_asm2c
+
+; (KERNEL32.dll)
+func UnmapViewOfFile_c a0
+proc UnmapViewOfFile_asm2c public
+
+        Call_Asm_Stack1 UnmapViewOfFile_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure UnmapViewOfFile_asm2c
+
+; (KERNEL32.dll)
+func GetCurrentDirectoryA_c a0, a1
+proc GetCurrentDirectoryA_asm2c public
+
+        Call_Asm_Stack2 GetCurrentDirectoryA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure GetCurrentDirectoryA_asm2c
+
+; (KERNEL32.dll)
+func GetVolumeInformationA_c a0, a1, a2, a3, a4, a5, a6, a7
+proc GetVolumeInformationA_asm2c public
+
+        Call_Asm_Stack8 GetVolumeInformationA_c
+
+        Call_Asm_Return 8
+
+endp ; end procedure GetVolumeInformationA_asm2c
+
+; (KERNEL32.dll)
+func GetPriorityClass_c a0
+proc GetPriorityClass_asm2c public
+
+        Call_Asm_Stack1 GetPriorityClass_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetPriorityClass_asm2c
+
+; (KERNEL32.dll)
+func GetDriveTypeA_c a0
+proc GetDriveTypeA_asm2c public
+
+        Call_Asm_Stack1 GetDriveTypeA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetDriveTypeA_asm2c
+
+; (KERNEL32.dll)
+func GetSystemDirectoryA_c a0, a1
+proc GetSystemDirectoryA_asm2c public
+
+        Call_Asm_Stack2 GetSystemDirectoryA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure GetSystemDirectoryA_asm2c
+
+; (KERNEL32.dll)
+func GetSystemDefaultLangID_c a0
+proc GetSystemDefaultLangID_asm2c public
+
+        Call_Asm_Stack1 GetSystemDefaultLangID_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetSystemDefaultLangID_asm2c
+
+; (KERNEL32.dll)
+func GlobalFree_c a0
+proc GlobalFree_asm2c public
+
+        Call_Asm_Stack1 GlobalFree_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GlobalFree_asm2c
+
+; (KERNEL32.dll)
+func GlobalLock_c a0
+proc GlobalLock_asm2c public
+
+        Call_Asm_Stack1 GlobalLock_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GlobalLock_asm2c
+
+; (KERNEL32.dll)
+func GlobalAlloc_c a0, a1
+proc GlobalAlloc_asm2c public
+
+        Call_Asm_Stack2 GlobalAlloc_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure GlobalAlloc_asm2c
+
+; (KERNEL32.dll)
+func GlobalUnlock_c a0
+proc GlobalUnlock_asm2c public
+
+        Call_Asm_Stack1 GlobalUnlock_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GlobalUnlock_asm2c
+
+; (KERNEL32.dll)
+func GlobalReAlloc_c a0, a1, a2
+proc GlobalReAlloc_asm2c public
+
+        Call_Asm_Stack3 GlobalReAlloc_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure GlobalReAlloc_asm2c
+
+; (KERNEL32.dll)
+func GlobalFlags_c a0
+proc GlobalFlags_asm2c public
+
+        Call_Asm_Stack1 GlobalFlags_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GlobalFlags_asm2c
+
+; (KERNEL32.dll)
+func GlobalSize_c a0
+proc GlobalSize_asm2c public
+
+        Call_Asm_Stack1 GlobalSize_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GlobalSize_asm2c
+
+; (KERNEL32.dll)
+func GlobalMemoryStatus_c a0
+proc GlobalMemoryStatus_asm2c public
+
+        Call_Asm_Stack1 GlobalMemoryStatus_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GlobalMemoryStatus_asm2c
+
+; (KERNEL32.dll)
+func GlobalCompact_c a0
+proc GlobalCompact_asm2c public
+
+        Call_Asm_Stack1 GlobalCompact_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GlobalCompact_asm2c
+
+; (KERNEL32.dll)
+func lstrcpyA_c a0, a1
+proc lstrcpyA_asm2c public
+
+        Call_Asm_Stack2 lstrcpyA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure lstrcpyA_asm2c
+
+; (KERNEL32.dll)
+func GetTickCount_c a0
+proc GetTickCount_asm2c public
+
+        Call_Asm_Stack1 GetTickCount_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetTickCount_asm2c
+
+; (KERNEL32.dll)
+func FreeLibrary_c a0
+proc FreeLibrary_asm2c public
+
+        Call_Asm_Stack1 FreeLibrary_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure FreeLibrary_asm2c
+
+; (KERNEL32.dll)
+func GetProcAddress_c a0, a1
+proc GetProcAddress_asm2c public
+
+        Call_Asm_Stack2 GetProcAddress_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure GetProcAddress_asm2c
+
+; (KERNEL32.dll)
+func LoadLibraryA_c a0
+proc LoadLibraryA_asm2c public
+
+        Call_Asm_Stack1 LoadLibraryA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure LoadLibraryA_asm2c
+
+; (KERNEL32.dll)
+func ReadProcessMemory_c a0, a1, a2, a3, a4
+proc ReadProcessMemory_asm2c public
+
+        Call_Asm_Stack5 ReadProcessMemory_c
+
+        Call_Asm_Return 5
+
+endp ; end procedure ReadProcessMemory_asm2c
+
+; (KERNEL32.dll)
+func OutputDebugStringA_c a0
+proc OutputDebugStringA_asm2c public
+
+        Call_Asm_Stack1 OutputDebugStringA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure OutputDebugStringA_asm2c
+
+; (KERNEL32.dll)
+func GetVersionExA_c a0
+proc GetVersionExA_asm2c public
+
+        Call_Asm_Stack1 GetVersionExA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetVersionExA_asm2c
+
+; (KERNEL32.dll)
+func ExitProcess_c a0
+proc ExitProcess_asm2c public
+
+        Call_Asm_Stack1 ExitProcess_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure ExitProcess_asm2c
+
+; (KERNEL32.dll)
+func TerminateProcess_c a0, a1
+proc TerminateProcess_asm2c public
+
+        Call_Asm_Stack2 TerminateProcess_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure TerminateProcess_asm2c
+
+; (KERNEL32.dll)
+func GetLogicalDriveStringsA_c a0, a1
+proc GetLogicalDriveStringsA_asm2c public
+
+        Call_Asm_Stack2 GetLogicalDriveStringsA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure GetLogicalDriveStringsA_asm2c
+
+; (KERNEL32.dll)
+func FindResourceA_c a0, a1, a2
+proc FindResourceA_asm2c public
+
+        Call_Asm_Stack3 FindResourceA_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure FindResourceA_asm2c
+
+; (KERNEL32.dll)
+func GetCommandLineA_c
+proc GetCommandLineA_asm2c public
+
+        Call_Asm_Stack0 GetCommandLineA_c
+
+        Call_Asm_Return 0
+
+endp ; end procedure GetCommandLineA_asm2c
+
+; (KERNEL32.dll)
+func GetVersion_c
+proc GetVersion_asm2c public
+
+        Call_Asm_Stack0 GetVersion_c
+
+        Call_Asm_Return 0
+
+endp ; end procedure GetVersion_asm2c
+
+; (KERNEL32.dll)
+func HeapAlloc_c a0, a1, a2
+proc HeapAlloc_asm2c public
+
+        Call_Asm_Stack3 HeapAlloc_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure HeapAlloc_asm2c
+
+; (KERNEL32.dll)
+func HeapSize_c a0, a1, a2
+proc HeapSize_asm2c public
+
+        Call_Asm_Stack3 HeapSize_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure HeapSize_asm2c
+
+; (KERNEL32.dll)
+func HeapFree_c a0, a1, a2
+proc HeapFree_asm2c public
+
+        Call_Asm_Stack3 HeapFree_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure HeapFree_asm2c
+
+; (KERNEL32.dll)
+func LoadResource_c a0, a1, a2, a3, a4, a5, a6
+proc LoadResource_asm2c public
+
+        Call_Asm_Stack7 LoadResource_c
+
+        Call_Asm_Return 7
+
+endp ; end procedure LoadResource_asm2c
+
+; (KERNEL32.dll)
+func ResumeThread_c a0
+proc ResumeThread_asm2c public
+
+        Call_Asm_Stack1 ResumeThread_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure ResumeThread_asm2c
+
+; (KERNEL32.dll)
+func FileTimeToSystemTime_c a0, a1
+proc FileTimeToSystemTime_asm2c public
+
+        Call_Asm_Stack2 FileTimeToSystemTime_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure FileTimeToSystemTime_asm2c
+
+; (KERNEL32.dll)
+func FileTimeToLocalFileTime_c a0, a1
+proc FileTimeToLocalFileTime_asm2c public
+
+        Call_Asm_Stack2 FileTimeToLocalFileTime_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure FileTimeToLocalFileTime_asm2c
+
+; (KERNEL32.dll)
+func FindFirstFileA_c a0, a1
+proc FindFirstFileA_asm2c public
+
+        Call_Asm_Stack2 FindFirstFileA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure FindFirstFileA_asm2c
+
+; (KERNEL32.dll)
+func GetFileType_c a0
+proc GetFileType_asm2c public
+
+        Call_Asm_Stack1 GetFileType_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetFileType_asm2c
+
+; (KERNEL32.dll)
+func DeleteFileA_c a0
+proc DeleteFileA_asm2c public
+
+        Call_Asm_Stack1 DeleteFileA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure DeleteFileA_asm2c
+
+; (KERNEL32.dll)
+func MoveFileA_c a0, a1
+proc MoveFileA_asm2c public
+
+        Call_Asm_Stack2 MoveFileA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure MoveFileA_asm2c
+
+; (KERNEL32.dll)
+func SetEnvironmentVariableA_c a0, a1
+proc SetEnvironmentVariableA_asm2c public
+
+        Call_Asm_Stack2 SetEnvironmentVariableA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure SetEnvironmentVariableA_asm2c
+
+; (KERNEL32.dll)
+func SetCurrentDirectoryA_c a0
+proc SetCurrentDirectoryA_asm2c public
+
+        Call_Asm_Stack1 SetCurrentDirectoryA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure SetCurrentDirectoryA_asm2c
+
+; (KERNEL32.dll)
+func GetTimeZoneInformation_c a0
+proc GetTimeZoneInformation_asm2c public
+
+        Call_Asm_Stack1 GetTimeZoneInformation_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetTimeZoneInformation_asm2c
+
+; (KERNEL32.dll)
+func GetSystemTime_c a0
+proc GetSystemTime_asm2c public
+
+        Call_Asm_Stack1 GetSystemTime_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetSystemTime_asm2c
+
+; (KERNEL32.dll)
+func GetLocalTime_c a0
+proc GetLocalTime_asm2c public
+
+        Call_Asm_Stack1 GetLocalTime_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetLocalTime_asm2c
+
+; (KERNEL32.dll)
+func HeapReAlloc_c a0, a1, a2, a3
+proc HeapReAlloc_asm2c public
+
+        Call_Asm_Stack4 HeapReAlloc_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure HeapReAlloc_asm2c
+
+; (KERNEL32.dll)
+func UnhandledExceptionFilter_c a0
+proc UnhandledExceptionFilter_asm2c public
+
+        Call_Asm_Stack1 UnhandledExceptionFilter_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure UnhandledExceptionFilter_asm2c
+
+; (KERNEL32.dll)
+func FreeEnvironmentStringsA_c a0
+proc FreeEnvironmentStringsA_asm2c public
+
+        Call_Asm_Stack1 FreeEnvironmentStringsA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure FreeEnvironmentStringsA_asm2c
+
+; (KERNEL32.dll)
+func MultiByteToWideChar_c a0, a1, a2, a3, a4, a5
+proc MultiByteToWideChar_asm2c public
+
+        Call_Asm_Stack6 MultiByteToWideChar_c
+
+        Call_Asm_Return 6
+
+endp ; end procedure MultiByteToWideChar_asm2c
+
+; (KERNEL32.dll)
+func FreeEnvironmentStringsW_c a0
+proc FreeEnvironmentStringsW_asm2c public
+
+        Call_Asm_Stack1 FreeEnvironmentStringsW_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure FreeEnvironmentStringsW_asm2c
+
+; (KERNEL32.dll)
+func FreeResource_c a0
+proc FreeResource_asm2c public
+
+        Call_Asm_Stack1 FreeResource_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure FreeResource_asm2c
+
+; (KERNEL32.dll)
+func GetEnvironmentStringsW_c
+proc GetEnvironmentStringsW_asm2c public
+
+        Call_Asm_Stack0 GetEnvironmentStringsW_c
+
+        Call_Asm_Return 0
+
+endp ; end procedure GetEnvironmentStringsW_asm2c
+
+; (KERNEL32.dll)
+func WideCharToMultiByte_c a0, a1, a2, a3, a4, a5, a6, a7
+proc WideCharToMultiByte_asm2c public
+
+        Call_Asm_Stack8 WideCharToMultiByte_c
+
+        Call_Asm_Return 8
+
+endp ; end procedure WideCharToMultiByte_asm2c
+
+; (KERNEL32.dll)
+func GetCPInfo_c a0, a1
+proc GetCPInfo_asm2c public
+
+        Call_Asm_Stack2 GetCPInfo_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure GetCPInfo_asm2c
+
+; (KERNEL32.dll)
+func GetACP_c
+proc GetACP_asm2c public
+
+        Call_Asm_Stack0 GetACP_c
+
+        Call_Asm_Return 0
+
+endp ; end procedure GetACP_asm2c
+
+; (KERNEL32.dll)
+func GetOEMCP_c
+proc GetOEMCP_asm2c public
+
+        Call_Asm_Stack0 GetOEMCP_c
+
+        Call_Asm_Return 0
+
+endp ; end procedure GetOEMCP_asm2c
+
+; (KERNEL32.dll)
+func SetHandleCount_c a0
+proc SetHandleCount_asm2c public
+
+        Call_Asm_Stack1 SetHandleCount_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure SetHandleCount_asm2c
+
+; (KERNEL32.dll)
+func GetStdHandle_c a0
+proc GetStdHandle_asm2c public
+
+        Call_Asm_Stack1 GetStdHandle_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetStdHandle_asm2c
+
+; (KERNEL32.dll)
+func HeapDestroy_c a0
+proc HeapDestroy_asm2c public
+
+        Call_Asm_Stack1 HeapDestroy_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure HeapDestroy_asm2c
+
+; (KERNEL32.dll)
+func HeapCreate_c a0, a1, a2
+proc HeapCreate_asm2c public
+
+        Call_Asm_Stack3 HeapCreate_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure HeapCreate_asm2c
+
+; (KERNEL32.dll)
+func VirtualFree_c a0, a1, a2
+proc VirtualFree_asm2c public
+
+        Call_Asm_Stack3 VirtualFree_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure VirtualFree_asm2c
+
+; (KERNEL32.dll)
+func WriteFile_c a0, a1, a2, a3, a4
+proc WriteFile_asm2c public
+
+        Call_Asm_Stack5 WriteFile_c
+
+        Call_Asm_Return 5
+
+endp ; end procedure WriteFile_asm2c
+
+; (KERNEL32.dll)
+func VirtualAlloc_c a0, a1, a2, a3
+proc VirtualAlloc_asm2c public
+
+        Call_Asm_Stack4 VirtualAlloc_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure VirtualAlloc_asm2c
+
+; (KERNEL32.dll)
+func GetStringTypeA_c a0, a1, a2, a3, a4
+proc GetStringTypeA_asm2c public
+
+        Call_Asm_Stack5 GetStringTypeA_c
+
+        Call_Asm_Return 5
+
+endp ; end procedure GetStringTypeA_asm2c
+
+; (KERNEL32.dll)
+func GetStringTypeW_c a0, a1, a2, a3
+proc GetStringTypeW_asm2c public
+
+        Call_Asm_Stack4 GetStringTypeW_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure GetStringTypeW_asm2c
+
+; (KERNEL32.dll)
+func LCMapStringA_c a0, a1, a2, a3, a4, a5
+proc LCMapStringA_asm2c public
+
+        Call_Asm_Stack6 LCMapStringA_c
+
+        Call_Asm_Return 6
+
+endp ; end procedure LCMapStringA_asm2c
+
+; (KERNEL32.dll)
+func LCMapStringW_c a0, a1, a2, a3, a4, a5
+proc LCMapStringW_asm2c public
+
+        Call_Asm_Stack6 LCMapStringW_c
+
+        Call_Asm_Return 6
+
+endp ; end procedure LCMapStringW_asm2c
+
+; (KERNEL32.dll)
+func ReadFile_c a0, a1, a2, a3, a4
+proc ReadFile_asm2c public
+
+        Call_Asm_Stack5 ReadFile_c
+
+        Call_Asm_Return 5
+
+endp ; end procedure ReadFile_asm2c
+
+; (KERNEL32.dll)
+func GetFullPathNameA_c a0, a1, a2, a3
+proc GetFullPathNameA_asm2c public
+
+        Call_Asm_Stack4 GetFullPathNameA_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure GetFullPathNameA_asm2c
+
+; (KERNEL32.dll)
+func SetEndOfFile_c a0
+proc SetEndOfFile_asm2c public
+
+        Call_Asm_Stack1 SetEndOfFile_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure SetEndOfFile_asm2c
+
+; (KERNEL32.dll)
+func SetFilePointer_c a0, a1, a2, a3
+proc SetFilePointer_asm2c public
+
+        Call_Asm_Stack4 SetFilePointer_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure SetFilePointer_asm2c
+
+; (KERNEL32.dll)
+func SetStdHandle_c a0, a1
+proc SetStdHandle_asm2c public
+
+        Call_Asm_Stack2 SetStdHandle_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure SetStdHandle_asm2c
+
+; (KERNEL32.dll)
+func RaiseException_c a0, a1, a2, a3
+proc RaiseException_asm2c public
+
+        Call_Asm_Stack4 RaiseException_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure RaiseException_asm2c
+
+; (KERNEL32.dll)
+func FlushFileBuffers_c a0
+proc FlushFileBuffers_asm2c public
+
+        Call_Asm_Stack1 FlushFileBuffers_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure FlushFileBuffers_asm2c
+
+; (KERNEL32.dll)
+func GetFileAttributesA_c a0
+proc GetFileAttributesA_asm2c public
+
+        Call_Asm_Stack1 GetFileAttributesA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetFileAttributesA_asm2c
+
+; (KERNEL32.dll)
+func GetCurrentProcessId_c a0
+proc GetCurrentProcessId_asm2c public
+
+        Call_Asm_Stack1 GetCurrentProcessId_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetCurrentProcessId_asm2c
+
+; (KERNEL32.dll)
+func SetUnhandledExceptionFilter_c a0
+proc SetUnhandledExceptionFilter_asm2c public
+
+        Call_Asm_Stack1 SetUnhandledExceptionFilter_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure SetUnhandledExceptionFilter_asm2c
+
+; (KERNEL32.dll)
+func IsBadReadPtr_c a0, a1
+proc IsBadReadPtr_asm2c public
+
+        Call_Asm_Stack2 IsBadReadPtr_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure IsBadReadPtr_asm2c
+
+; (KERNEL32.dll)
+func IsBadWritePtr_c a0, a1
+proc IsBadWritePtr_asm2c public
+
+        Call_Asm_Stack2 IsBadWritePtr_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure IsBadWritePtr_asm2c
+
+; (KERNEL32.dll)
+func IsBadCodePtr_c a0
+proc IsBadCodePtr_asm2c public
+
+        Call_Asm_Stack1 IsBadCodePtr_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure IsBadCodePtr_asm2c
+
+; (KERNEL32.dll)
+func CompareStringA_c a0, a1, a2, a3, a4, a5
+proc CompareStringA_asm2c public
+
+        Call_Asm_Stack6 CompareStringA_c
+
+        Call_Asm_Return 6
+
+endp ; end procedure CompareStringA_asm2c
+
+; (KERNEL32.dll)
+func CompareStringW_c a0, a1, a2, a3, a4, a5
+proc CompareStringW_asm2c public
+
+        Call_Asm_Stack6 CompareStringW_c
+
+        Call_Asm_Return 6
+
+endp ; end procedure CompareStringW_asm2c
+
+; (KERNEL32.dll)
+func SetConsoleCtrlHandler_c a0, a1
+proc SetConsoleCtrlHandler_asm2c public
+
+        Call_Asm_Stack2 SetConsoleCtrlHandler_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure SetConsoleCtrlHandler_asm2c
+
+; (KERNEL32.dll)
+func Sleep_c a0
+proc Sleep_asm2c public
+
+        Call_Asm_Stack1 Sleep_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure Sleep_asm2c
+
+; (KERNEL32.dll)
+func GetModuleFileNameA_c a0, a1, a2
+proc GetModuleFileNameA_asm2c public
+
+        Call_Asm_Stack3 GetModuleFileNameA_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure GetModuleFileNameA_asm2c
+
+; (KERNEL32.dll)
+func GetLastError_c
+proc GetLastError_asm2c public
+
+        Call_Asm_Stack0 GetLastError_c
+
+        Call_Asm_Return 0
+
+endp ; end procedure GetLastError_asm2c
+
+; (KERNEL32.dll)
+func RtlUnwind_c a0, a1, a2, a3
+proc RtlUnwind_asm2c public
+
+        Call_Asm_Stack4 RtlUnwind_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure RtlUnwind_asm2c
+
+; (KERNEL32.dll)
+func LockResource_c a0
+proc LockResource_asm2c public
+
+        Call_Asm_Stack1 LockResource_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure LockResource_asm2c
+
+; (KERNEL32.dll)
+func FindClose_c a0
+proc FindClose_asm2c public
+
+        Call_Asm_Stack1 FindClose_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure FindClose_asm2c
+
+; (KERNEL32.dll)
+func GetModuleHandleA_c a0
+proc GetModuleHandleA_asm2c public
+
+        Call_Asm_Stack1 GetModuleHandleA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetModuleHandleA_asm2c
+
+; (KERNEL32.dll)
+func GetStartupInfoA_c a0
+proc GetStartupInfoA_asm2c public
+
+        Call_Asm_Stack1 GetStartupInfoA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetStartupInfoA_asm2c
+
+; (KERNEL32.dll)
+func GetEnvironmentStrings_c
+proc GetEnvironmentStrings_asm2c public
+
+        Call_Asm_Stack0 GetEnvironmentStrings_c
+
+        Call_Asm_Return 0
+
+endp ; end procedure GetEnvironmentStrings_asm2c
+
+; (USER32.dll)
+func ScreenToClient_c a0, a1
+proc ScreenToClient_asm2c public
+
+        Call_Asm_Stack2 ScreenToClient_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure ScreenToClient_asm2c
+
+; (USER32.dll)
+func RegisterWindowMessageA_c a0
+proc RegisterWindowMessageA_asm2c public
+
+        Call_Asm_Stack1 RegisterWindowMessageA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure RegisterWindowMessageA_asm2c
+
+; (USER32.dll)
+func GetSystemMetrics_c a0
+proc GetSystemMetrics_asm2c public
+
+        Call_Asm_Stack1 GetSystemMetrics_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetSystemMetrics_asm2c
+
+; (USER32.dll)
+func GetDC_c a0
+proc GetDC_asm2c public
+
+        Call_Asm_Stack1 GetDC_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetDC_asm2c
+
+; (USER32.dll)
+func UpdateWindow_c a0
+proc UpdateWindow_asm2c public
+
+        Call_Asm_Stack1 UpdateWindow_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure UpdateWindow_asm2c
+
+; (USER32.dll)
+func ShowWindow_c a0, a1
+proc ShowWindow_asm2c public
+
+        Call_Asm_Stack2 ShowWindow_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure ShowWindow_asm2c
+
+; (USER32.dll)
+func CreateWindowExA_c a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11
+proc CreateWindowExA_asm2c public
+
+        Call_Asm_Stack12 CreateWindowExA_c
+
+        Call_Asm_Return 12
+
+endp ; end procedure CreateWindowExA_asm2c
+
+; (USER32.dll)
+func RegisterClassA_c a0
+proc RegisterClassA_asm2c public
+
+        Call_Asm_Stack1 RegisterClassA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure RegisterClassA_asm2c
+
+; (USER32.dll)
+func LoadCursorA_c a0, a1
+proc LoadCursorA_asm2c public
+
+        Call_Asm_Stack2 LoadCursorA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure LoadCursorA_asm2c
+
+; (USER32.dll)
+func LoadIconA_c a0, a1
+proc LoadIconA_asm2c public
+
+        Call_Asm_Stack2 LoadIconA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure LoadIconA_asm2c
+
+; (USER32.dll)
+func TranslateMessage_c a0
+proc TranslateMessage_asm2c public
+
+        Call_Asm_Stack1 TranslateMessage_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure TranslateMessage_asm2c
+
+; (USER32.dll)
+func DispatchMessageA_c a0
+proc DispatchMessageA_asm2c public
+
+        Call_Asm_Stack1 DispatchMessageA_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure DispatchMessageA_asm2c
+
+; (USER32.dll)
+func TranslateAcceleratorA_c a0, a1, a2
+proc TranslateAcceleratorA_asm2c public
+
+        Call_Asm_Stack3 TranslateAcceleratorA_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure TranslateAcceleratorA_asm2c
+
+; (USER32.dll)
+func PeekMessageA_c a0, a1, a2, a3, a4
+proc PeekMessageA_asm2c public
+
+        Call_Asm_Stack5 PeekMessageA_c
+
+        Call_Asm_Return 5
+
+endp ; end procedure PeekMessageA_asm2c
+
+; (USER32.dll)
+func SetWindowPos_c a0, a1, a2, a3, a4, a5, a6
+proc SetWindowPos_asm2c public
+
+        Call_Asm_Stack7 SetWindowPos_c
+
+        Call_Asm_Return 7
+
+endp ; end procedure SetWindowPos_asm2c
+
+; (USER32.dll)
+func SetWindowLongA_c a0, a1, a2
+proc SetWindowLongA_asm2c public
+
+        Call_Asm_Stack3 SetWindowLongA_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure SetWindowLongA_asm2c
+
+; (USER32.dll)
+func SetWindowTextA_c a0, a1
+proc SetWindowTextA_asm2c public
+
+        Call_Asm_Stack2 SetWindowTextA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure SetWindowTextA_asm2c
+
+; (USER32.dll)
+func GetWindowTextA_c a0, a1, a2
+proc GetWindowTextA_asm2c public
+
+        Call_Asm_Stack3 GetWindowTextA_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure GetWindowTextA_asm2c
+
+; (USER32.dll)
+func GetClassNameA_c a0, a1, a2
+proc GetClassNameA_asm2c public
+
+        Call_Asm_Stack3 GetClassNameA_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure GetClassNameA_asm2c
+
+; (USER32.dll)
+func EnumWindows_c a0, a1
+proc EnumWindows_asm2c public
+
+        Call_Asm_Stack2 EnumWindows_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure EnumWindows_asm2c
+
+; (USER32.dll)
+func KillTimer_c a0, a1
+proc KillTimer_asm2c public
+
+        Call_Asm_Stack2 KillTimer_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure KillTimer_asm2c
+
+; (USER32.dll)
+func SetTimer_c a0, a1, a2, a3
+proc SetTimer_asm2c public
+
+        Call_Asm_Stack4 SetTimer_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure SetTimer_asm2c
+
+; (USER32.dll)
+func GetAsyncKeyState_c a0, a1, a2
+proc GetAsyncKeyState_asm2c public
+
+        Call_Asm_Stack3 GetAsyncKeyState_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure GetAsyncKeyState_asm2c
+
+; (USER32.dll)
+func ShowCursor_c a0
+proc ShowCursor_asm2c public
+
+        Call_Asm_Stack1 ShowCursor_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure ShowCursor_asm2c
+
+; (USER32.dll)
+func GetCursorPos_c a0
+proc GetCursorPos_asm2c public
+
+        Call_Asm_Stack1 GetCursorPos_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetCursorPos_asm2c
+
+; (USER32.dll)
+func SetCursorPos_c a0, a1
+proc SetCursorPos_asm2c public
+
+        Call_Asm_Stack2 SetCursorPos_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure SetCursorPos_asm2c
+
+; (USER32.dll)
+func ClientToScreen_c a0, a1
+proc ClientToScreen_asm2c public
+
+        Call_Asm_Stack2 ClientToScreen_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure ClientToScreen_asm2c
+
+; (USER32.dll)
+func GetKeyboardState_c a0
+proc GetKeyboardState_asm2c public
+
+        Call_Asm_Stack1 GetKeyboardState_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure GetKeyboardState_asm2c
+
+; (USER32.dll)
+func DestroyAcceleratorTable_c a0
+proc DestroyAcceleratorTable_asm2c public
+
+        Call_Asm_Stack1 DestroyAcceleratorTable_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure DestroyAcceleratorTable_asm2c
+
+; (USER32.dll)
+func MessageBeep_c a0
+proc MessageBeep_asm2c public
+
+        Call_Asm_Stack1 MessageBeep_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure MessageBeep_asm2c
+
+; (USER32.dll)
+func CharToOemA_c a0, a1
+proc CharToOemA_asm2c public
+
+        Call_Asm_Stack2 CharToOemA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure CharToOemA_asm2c
+
+; (USER32.dll)
+func CreateAcceleratorTableA_c a0, a1
+proc CreateAcceleratorTableA_asm2c public
+
+        Call_Asm_Stack2 CreateAcceleratorTableA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure CreateAcceleratorTableA_asm2c
+
+; (USER32.dll)
+func ReleaseDC_c a0, a1
+proc ReleaseDC_asm2c public
+
+        Call_Asm_Stack2 ReleaseDC_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure ReleaseDC_asm2c
+
+; (USER32.dll)
+func PostQuitMessage_c a0
+proc PostQuitMessage_asm2c public
+
+        Call_Asm_Stack1 PostQuitMessage_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure PostQuitMessage_asm2c
+
+; (USER32.dll)
+func DefWindowProcA_c a0, a1, a2, a3
+proc DefWindowProcA_asm2c public
+
+        Call_Asm_Stack4 DefWindowProcA_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure DefWindowProcA_asm2c
+
+; (USER32.dll)
+func InvalidateRgn_c a0, a1, a2
+proc InvalidateRgn_asm2c public
+
+        Call_Asm_Stack3 InvalidateRgn_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure InvalidateRgn_asm2c
+
+; (USER32.dll)
+func ValidateRgn_c a0, a1
+proc ValidateRgn_asm2c public
+
+        Call_Asm_Stack2 ValidateRgn_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure ValidateRgn_asm2c
+
+; (USER32.dll)
+func GetUpdateRgn_c a0, a1, a2
+proc GetUpdateRgn_asm2c public
+
+        Call_Asm_Stack3 GetUpdateRgn_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure GetUpdateRgn_asm2c
+
+; (USER32.dll)
+func GetUpdateRect_c a0, a1, a2
+proc GetUpdateRect_asm2c public
+
+        Call_Asm_Stack3 GetUpdateRect_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure GetUpdateRect_asm2c
+
+; (USER32.dll)
+func MessageBoxA_c a0, a1, a2, a3
+proc MessageBoxA_asm2c public
+
+        Call_Asm_Stack4 MessageBoxA_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure MessageBoxA_asm2c
+
+; (GDI32.dll)
+func GetRegionData_c a0, a1, a2
+proc GetRegionData_asm2c public
+
+        Call_Asm_Stack3 GetRegionData_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure GetRegionData_asm2c
+
+; (GDI32.dll)
+func GetSystemPaletteEntries_c a0, a1, a2, a3
+proc GetSystemPaletteEntries_asm2c public
+
+        Call_Asm_Stack4 GetSystemPaletteEntries_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure GetSystemPaletteEntries_asm2c
+
+; (GDI32.dll)
+func GetDeviceCaps_c a0, a1
+proc GetDeviceCaps_asm2c public
+
+        Call_Asm_Stack2 GetDeviceCaps_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure GetDeviceCaps_asm2c
+
+; (GDI32.dll)
+func DeleteObject_c a0
+proc DeleteObject_asm2c public
+
+        Call_Asm_Stack1 DeleteObject_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure DeleteObject_asm2c
+
+; (GDI32.dll)
+func CreateRectRgn_c a0, a1, a2, a3
+proc CreateRectRgn_asm2c public
+
+        Call_Asm_Stack4 CreateRectRgn_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure CreateRectRgn_asm2c
+
+; (ADVAPI32.dll)
+func RegEnumKeyA_c a0, a1, a2, a3
+proc RegEnumKeyA_asm2c public
+
+        Call_Asm_Stack4 RegEnumKeyA_c
+
+        Call_Asm_Return 4
+
+endp ; end procedure RegEnumKeyA_asm2c
+
+; (ADVAPI32.dll)
+func RegQueryValueExA_c a0, a1, a2, a3, a4, a5
+proc RegQueryValueExA_asm2c public
+
+        Call_Asm_Stack6 RegQueryValueExA_c
+
+        Call_Asm_Return 6
+
+endp ; end procedure RegQueryValueExA_asm2c
+
+; (ADVAPI32.dll)
+func RegSetValueExA_c a0, a1, a2, a3, a4, a5
+proc RegSetValueExA_asm2c public
+
+        Call_Asm_Stack6 RegSetValueExA_c
+
+        Call_Asm_Return 6
+
+endp ; end procedure RegSetValueExA_asm2c
+
+; (ADVAPI32.dll)
+func RegDeleteKeyA_c a0, a1
+proc RegDeleteKeyA_asm2c public
+
+        Call_Asm_Stack2 RegDeleteKeyA_c
+
+        Call_Asm_Return 2
+
+endp ; end procedure RegDeleteKeyA_asm2c
+
+; (ADVAPI32.dll)
+func RegFlushKey_c a0
+proc RegFlushKey_asm2c public
+
+        Call_Asm_Stack1 RegFlushKey_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure RegFlushKey_asm2c
+
+; (ADVAPI32.dll)
+func RegCloseKey_c a0
+proc RegCloseKey_asm2c public
+
+        Call_Asm_Stack1 RegCloseKey_c
+
+        Call_Asm_Return 1
+
+endp ; end procedure RegCloseKey_asm2c
+
+; (ADVAPI32.dll)
+func RegCreateKeyA_c a0, a1, a2
+proc RegCreateKeyA_asm2c public
+
+        Call_Asm_Stack3 RegCreateKeyA_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure RegCreateKeyA_asm2c
+
+; (ADVAPI32.dll)
+func RegOpenKeyExA_c a0, a1, a2, a3, a4
+proc RegOpenKeyExA_asm2c public
+
+        Call_Asm_Stack5 RegOpenKeyExA_c
+
+        Call_Asm_Return 5
+
+endp ; end procedure RegOpenKeyExA_asm2c

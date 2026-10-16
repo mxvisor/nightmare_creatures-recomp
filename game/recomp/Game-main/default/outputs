@@ -4,6 +4,7 @@
 # copies them to build/gen/; they are game data, so they are listed here and
 # not guessed at. The PE's .idata/.rsrc/.reloc (seg04..06) are not game data
 # and are resolved by the loader instead.
+seg01_code.llinc
 seg01_data.llinc
 seg02_data.llinc
 seg03_data.llinc

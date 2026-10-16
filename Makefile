@@ -63,7 +63,7 @@ regen-llasm: gen
 # port plays.  Needs python3 + ffmpeg.  Built once; delete build/dist/portable
 # to rebuild it.
 portable-data:
-	@if [ -f "$(PORTABLE_DATA)/nightmare-creatures" ]; then \
+	@if [ -f "$(PORTABLE_DATA)/DATA/NC.EXE" ]; then \
 		echo "==> Portable data: $(PORTABLE_DATA)"; \
 	else \
 		command -v python3 >/dev/null || { echo "python3 not found"; exit 1; }; \
