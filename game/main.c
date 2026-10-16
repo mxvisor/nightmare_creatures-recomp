@@ -23,10 +23,10 @@
  *
  */
 
-/* The port's main, Take No Prisoners' minus what has no counterpart yet:
+/* The port's main, a Win32 port's minus what has no counterpart yet:
  * no config file reader (Game_ReadConfig), no WinApi-side command line or
- * tick init (Winapi_SetCommandLine, Winapi_InitTicks), no TNP runtime VFS
- * (TNP_RuntimeInit) - the WinApi shim grows them as the guest asks. */
+ * tick init (Winapi_SetCommandLine, Winapi_InitTicks), no runtime VFS
+ * (Game_RuntimeInit) - the WinApi shim grows them as the guest asks. */
 
 #include <stdio.h>
 #include <stdlib.h>
