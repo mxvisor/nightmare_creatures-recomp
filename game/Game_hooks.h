@@ -21,4 +21,10 @@
 /* NC.EXE lies in DATA/ of the disc: NC_DATA_DIR may name a copy of the disc */
 #define GAME_DATA_SUBDIR "DATA"
 
+/* NC.EXE cuts its file name off at the last backslash (GetModuleFileNameA) */
+#define GAME_MODULE_PATH_SEP "\\"
+
+/* what the game asks GetProcAddress for besides the SDK's own list: DirectInput */
+#define GAME_EXTRA_PROCS(X) X(DirectInputCreateA)
+
 #endif /* _GAME_HOOKS_H_INCLUDED_ */
