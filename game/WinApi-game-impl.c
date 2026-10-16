@@ -35,6 +35,7 @@
 #include "WinApi.h"
 #include "Game_memory.h"
 #include "CLIB.h"
+#include "Game_cdrom.h"
 
 #include <ctype.h>
 #include <stdint.h>
@@ -586,6 +587,85 @@ uint32_t CCALL GetFileAttributesA_c(uint32_t a0)
     char real[4096];
     if (a0 == 0 || !CLIB_FindFile((const char *)GUEST_MEM(a0), real)) return 0xffffffffu; /* INVALID_FILE_ATTRIBUTES */
     return 0x00000080u; /* FILE_ATTRIBUTE_NORMAL */
+}
+
+/* ------------------------------------------------------------------ drives */
+
+/* C: is the hard disk, D: the CD (the image or the copy of the disc that
+ * SR-SDK's kernel32 serves as D:).  The game looks for itself on every
+ * CD-ROM drive (CDROM1..5 -> the drives GetDriveTypeA calls DRIVE_CDROM). */
+
+uint32_t CCALL GetLogicalDriveStringsA_c(uint32_t a0, uint32_t a1)
+{
+    static const char with_cd[] = "C:\\\0D:\\\0";
+    static const char without_cd[] = "C:\\\0";
+    const char *drives = Game_CdPresent() ? with_cd : without_cd;
+    uint32_t length = Game_CdPresent() ? sizeof(with_cd) - 1 : sizeof(without_cd) - 1;
+
+    /* the strings and the final empty one; without room: the size needed */
+    if (a1 == 0 || a0 < length + 1) return length + 1;
+    memcpy(GUEST_MEM(a1), drives, length + 1);
+    return length;
+}
+
+uint32_t CCALL GetDriveTypeA_c(uint32_t a0)
+{
+    const char *root = (const char *)GUEST_MEM(a0);
+    char drive;
+
+    if (root == NULL) return 3; /* the current drive: DRIVE_FIXED */
+    drive = (char)toupper((unsigned char)root[0]);
+    if (root[0] == 0 || root[1] != ':') return 1; /* DRIVE_NO_ROOT_DIR */
+    if (drive == 'C') return 3; /* DRIVE_FIXED */
+    if (drive == 'D' && Game_CdPresent()) return 5; /* DRIVE_CDROM */
+    return 1;
+}
+
+/* the volume label of the disc: the PVD's volume identifier of the image */
+static void cd_volume_label(char *label, size_t size)
+{
+    uint8_t sector[GAME_CD_SECTOR_DATA];
+    size_t length;
+
+    snprintf(label, size, "NC_PC");
+    if (Game_CdDiscDir()[0] != 0 || Game_CdReadSector(16, sector) != 0 ||
+        memcmp(sector + 1, "CD001", 5) != 0)
+    {
+        return;
+    }
+    length = 32;
+    while (length != 0 && sector[40 + length - 1] == ' ') length--;
+    if (length >= size) length = size - 1;
+    memcpy(label, sector + 40, length);
+    label[length] = 0;
+}
+
+uint32_t CCALL GetVolumeInformationA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
+                                       uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7)
+{
+    const char *root = (const char *)GUEST_MEM(a0);
+    char drive = root != NULL ? (char)toupper((unsigned char)root[0]) : 'C';
+    char label[33];
+
+    if (drive != 'C' && !(drive == 'D' && Game_CdPresent()))
+    {
+        Winapi_SetLastError(3); /* ERROR_PATH_NOT_FOUND */
+        return 0;
+    }
+    if (drive == 'D') cd_volume_label(label, sizeof(label));
+    else label[0] = 0;
+    if (a1 != 0 && a2 != 0)
+    {
+        snprintf((char *)GUEST_MEM(a1), a2, "%s", label);
+    }
+    if (a3 != 0) *(uint32_t *)GUEST_MEM(a3) = drive == 'D' ? 0x0000CD01u : 0x12345678u;
+    if (a4 != 0) *(uint32_t *)GUEST_MEM(a4) = drive == 'D' ? 110 : 255;
+    if (a5 != 0) *(uint32_t *)GUEST_MEM(a5) = drive == 'D' ? 0x00000004u : 0x00000003u;
+    if (a6 != 0 && a7 != 0)
+    {
+        snprintf((char *)GUEST_MEM(a6), a7, "%s", drive == 'D' ? "CDFS" : "FAT32");
+    }
+    return 1;
 }
 
 /* ------------------------------------------------------------------- time */

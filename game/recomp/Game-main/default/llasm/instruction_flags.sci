@@ -386,3 +386,90 @@ loc_4B1063,0x00,0x01 ; jb     0x4b109f
 ; 0x4B21B6 needs FL_ZERO across a region boundary
 loc_4B216F,0x08,0x00 ; jmp    0x4b21b6
 loc_4B21B6,0x00,0x08 ; je     0x4b21c4
+
+
+; 0x490C8D needs FL_ZERO across a region boundary
+loc_490C6C,0x08,0x00 ; jae    0x490c8d
+loc_490C8A,0x08,0x00 ; cmp    DWORD PTR [ebx],0x8
+loc_490C8D,0x00,0x08 ; jne    0x490ce9
+
+
+; 0x492863 needs FL_SIGN | FL_OVERFLOW across a region boundary
+loc_49285E,0x30,0x00 ; jne    0x492863
+loc_492863,0x00,0x30 ; jge    0x492873
+
+
+; 0x402EB9 needs FL_CARRY across a region boundary
+loc_402EB6,0x01,0x00 ; cmp    cl,BYTE PTR [eax+0x1a]
+
+
+; 0x402ED5 needs FL_CARRY across a region boundary
+loc_402ED2,0x01,0x00 ; cmp    cl,BYTE PTR [eax+0x1e]
+
+
+; 0x402F1D needs FL_CARRY | FL_ZERO across a region boundary
+loc_402F1A,0x09,0x00 ; cmp    cl,BYTE PTR [eax+0x1c]
+
+
+; 0x402F39 needs FL_CARRY | FL_ZERO across a region boundary
+loc_402F36,0x09,0x00 ; cmp    cl,BYTE PTR [eax+0x20]
+
+
+; 0x40322C needs FL_CARRY across a region boundary
+loc_403229,0x01,0x00 ; cmp    dl,BYTE PTR [eax+0x1f]
+
+
+; 0x4032E4 needs FL_ZERO across a region boundary
+loc_4032E1,0x08,0x00 ; test   ah,0x80
+
+
+; 0x410A00 needs FL_SIGN | FL_OVERFLOW across a region boundary
+loc_4109FE,0x30,0x00 ; cmp    esi,ecx
+
+
+; 0x42231C needs FL_ZERO across a region boundary
+loc_42231A,0x08,0x00 ; test   esi,esi
+
+
+; 0x424154 needs FL_ZERO | FL_SIGN | FL_OVERFLOW across a region boundary
+loc_424151,0x38,0x00 ; test   bp,bp
+
+
+; 0x43B817 needs FL_ZERO across a region boundary
+loc_43B815,0x08,0x00 ; test   eax,eax
+
+
+; 0x444552 needs FL_SIGN | FL_OVERFLOW across a region boundary
+loc_44454E,0x30,0x00 ; mov    WORD PTR [esi+0x22],cx
+
+
+; 0x447D09 needs FL_SIGN | FL_OVERFLOW across a region boundary
+loc_447D07,0x30,0x00 ; cmp    eax,ecx
+
+
+; 0x45960D needs FL_ZERO across a region boundary
+loc_45960B,0x08,0x00 ; cmp    ebx,eax
+
+
+; 0x4664AD needs FL_ZERO across a region boundary
+loc_4664AB,0x08,0x00 ; cmp    ebx,ebp
+
+
+; 0x494435 needs FL_ZERO across a region boundary
+loc_494432,0x08,0x00 ; cmp    eax,0x5
+
+
+; 0x4A8880 needs FL_CARRY across a region boundary
+loc_4A887E,0x01,0x00 ; cmp    ecx,eax
+
+
+; 0x4A8AEF needs FL_ZERO across a region boundary
+loc_4A8AED,0x08,0x00 ; cmp    edx,ecx
+
+
+; 0x4B1063 needs FL_CARRY across a region boundary
+loc_4B1061,0x01,0x00 ; cmp    edi,eax
+
+
+; 0x4B21B6 needs FL_ZERO across a region boundary
+loc_4B21B3,0x08,0x00 ; cmp    bl,0x30

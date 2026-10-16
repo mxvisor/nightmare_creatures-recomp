@@ -18,4 +18,7 @@
 /* files that tell the game directory */
 #define GAME_DATA_MARKERS "NC.EXE"
 
+/* NC.EXE lies in DATA/ of the disc: NC_DATA_DIR may name a copy of the disc */
+#define GAME_DATA_SUBDIR "DATA"
+
 #endif /* _GAME_HOOKS_H_INCLUDED_ */
