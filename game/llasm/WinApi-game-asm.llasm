@@ -69,16 +69,6 @@ proc mciGetErrorStringA_asm2c public
 endp ; end procedure mciGetErrorStringA_asm2c
 
 ; (DDRAW.dll)
-func DirectDrawCreate_c a0, a1, a2
-proc DirectDrawCreate_asm2c public
-
-        Call_Asm_Stack3 DirectDrawCreate_c
-
-        Call_Asm_Return 3
-
-endp ; end procedure DirectDrawCreate_asm2c
-
-; (DDRAW.dll)
 func DirectDrawEnumerateA_c a0, a1
 proc DirectDrawEnumerateA_asm2c public
 
@@ -87,26 +77,6 @@ proc DirectDrawEnumerateA_asm2c public
         Call_Asm_Return 2
 
 endp ; end procedure DirectDrawEnumerateA_asm2c
-
-; (DSOUND.dll)
-func DirectSoundCreate_c a0, a1, a2
-proc DirectSoundCreate_asm2c public
-
-        Call_Asm_Stack3 DirectSoundCreate_c
-
-        Call_Asm_Return 3
-
-endp ; end procedure DirectSoundCreate_asm2c
-
-; (KERNEL32.dll)
-func GetCurrentProcess_c a0
-proc GetCurrentProcess_asm2c public
-
-        Call_Asm_Stack1 GetCurrentProcess_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetCurrentProcess_asm2c
 
 ; (KERNEL32.dll)
 func WaitForSingleObject_c a0, a1
@@ -127,26 +97,6 @@ proc GetProfileStringA_asm2c public
         Call_Asm_Return 5
 
 endp ; end procedure GetProfileStringA_asm2c
-
-; (KERNEL32.dll)
-func SetThreadPriority_c a0, a1
-proc SetThreadPriority_asm2c public
-
-        Call_Asm_Stack2 SetThreadPriority_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure SetThreadPriority_asm2c
-
-; (KERNEL32.dll)
-func SetPriorityClass_c a0, a1
-proc SetPriorityClass_asm2c public
-
-        Call_Asm_Stack2 SetPriorityClass_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure SetPriorityClass_asm2c
 
 ; (KERNEL32.dll)
 func CreateThread_c a0, a1, a2, a3, a4, a5
@@ -177,16 +127,6 @@ proc GetThreadPriority_asm2c public
         Call_Asm_Return 1
 
 endp ; end procedure GetThreadPriority_asm2c
-
-; (KERNEL32.dll)
-func GetCurrentThread_c a0
-proc GetCurrentThread_asm2c public
-
-        Call_Asm_Stack1 GetCurrentThread_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetCurrentThread_asm2c
 
 ; (KERNEL32.dll)
 func SuspendThread_c a0
@@ -229,16 +169,6 @@ proc CreateFileMappingA_asm2c public
 endp ; end procedure CreateFileMappingA_asm2c
 
 ; (KERNEL32.dll)
-func CreateFileA_c a0, a1, a2, a3, a4, a5, a6
-proc CreateFileA_asm2c public
-
-        Call_Asm_Stack7 CreateFileA_c
-
-        Call_Asm_Return 7
-
-endp ; end procedure CreateFileA_asm2c
-
-; (KERNEL32.dll)
 func LocalAlloc_c a0, a1
 proc LocalAlloc_asm2c public
 
@@ -259,16 +189,6 @@ proc LocalFree_asm2c public
 endp ; end procedure LocalFree_asm2c
 
 ; (KERNEL32.dll)
-func CloseHandle_c a0
-proc CloseHandle_asm2c public
-
-        Call_Asm_Stack1 CloseHandle_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure CloseHandle_asm2c
-
-; (KERNEL32.dll)
 func UnmapViewOfFile_c a0
 proc UnmapViewOfFile_asm2c public
 
@@ -277,16 +197,6 @@ proc UnmapViewOfFile_asm2c public
         Call_Asm_Return 1
 
 endp ; end procedure UnmapViewOfFile_asm2c
-
-; (KERNEL32.dll)
-func GetCurrentDirectoryA_c a0, a1
-proc GetCurrentDirectoryA_asm2c public
-
-        Call_Asm_Stack2 GetCurrentDirectoryA_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure GetCurrentDirectoryA_asm2c
 
 ; (KERNEL32.dll)
 func GetVolumeInformationA_c a0, a1, a2, a3, a4, a5, a6, a7
@@ -329,12 +239,12 @@ proc GetSystemDirectoryA_asm2c public
 endp ; end procedure GetSystemDirectoryA_asm2c
 
 ; (KERNEL32.dll)
-func GetSystemDefaultLangID_c a0
+func GetSystemDefaultLangID_c
 proc GetSystemDefaultLangID_asm2c public
 
-        Call_Asm_Stack1 GetSystemDefaultLangID_c
+        Call_Asm_Stack0 GetSystemDefaultLangID_c
 
-        Call_Asm_Return 1
+        Call_Asm_Return 0
 
 endp ; end procedure GetSystemDefaultLangID_asm2c
 
@@ -439,12 +349,12 @@ proc lstrcpyA_asm2c public
 endp ; end procedure lstrcpyA_asm2c
 
 ; (KERNEL32.dll)
-func GetTickCount_c a0
+func GetTickCount_c
 proc GetTickCount_asm2c public
 
-        Call_Asm_Stack1 GetTickCount_c
+        Call_Asm_Stack0 GetTickCount_c
 
-        Call_Asm_Return 1
+        Call_Asm_Return 0
 
 endp ; end procedure GetTickCount_asm2c
 
@@ -507,16 +417,6 @@ proc GetVersionExA_asm2c public
         Call_Asm_Return 1
 
 endp ; end procedure GetVersionExA_asm2c
-
-; (KERNEL32.dll)
-func ExitProcess_c a0
-proc ExitProcess_asm2c public
-
-        Call_Asm_Stack1 ExitProcess_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure ExitProcess_asm2c
 
 ; (KERNEL32.dll)
 func TerminateProcess_c a0, a1
@@ -599,12 +499,12 @@ proc HeapFree_asm2c public
 endp ; end procedure HeapFree_asm2c
 
 ; (KERNEL32.dll)
-func LoadResource_c a0, a1, a2, a3, a4, a5, a6
+func LoadResource_c a0, a1
 proc LoadResource_asm2c public
 
-        Call_Asm_Stack7 LoadResource_c
+        Call_Asm_Stack2 LoadResource_c
 
-        Call_Asm_Return 7
+        Call_Asm_Return 2
 
 endp ; end procedure LoadResource_asm2c
 
@@ -619,36 +519,6 @@ proc ResumeThread_asm2c public
 endp ; end procedure ResumeThread_asm2c
 
 ; (KERNEL32.dll)
-func FileTimeToSystemTime_c a0, a1
-proc FileTimeToSystemTime_asm2c public
-
-        Call_Asm_Stack2 FileTimeToSystemTime_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure FileTimeToSystemTime_asm2c
-
-; (KERNEL32.dll)
-func FileTimeToLocalFileTime_c a0, a1
-proc FileTimeToLocalFileTime_asm2c public
-
-        Call_Asm_Stack2 FileTimeToLocalFileTime_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure FileTimeToLocalFileTime_asm2c
-
-; (KERNEL32.dll)
-func FindFirstFileA_c a0, a1
-proc FindFirstFileA_asm2c public
-
-        Call_Asm_Stack2 FindFirstFileA_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure FindFirstFileA_asm2c
-
-; (KERNEL32.dll)
 func GetFileType_c a0
 proc GetFileType_asm2c public
 
@@ -657,16 +527,6 @@ proc GetFileType_asm2c public
         Call_Asm_Return 1
 
 endp ; end procedure GetFileType_asm2c
-
-; (KERNEL32.dll)
-func DeleteFileA_c a0
-proc DeleteFileA_asm2c public
-
-        Call_Asm_Stack1 DeleteFileA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure DeleteFileA_asm2c
 
 ; (KERNEL32.dll)
 func MoveFileA_c a0, a1
@@ -687,16 +547,6 @@ proc SetEnvironmentVariableA_asm2c public
         Call_Asm_Return 2
 
 endp ; end procedure SetEnvironmentVariableA_asm2c
-
-; (KERNEL32.dll)
-func SetCurrentDirectoryA_c a0
-proc SetCurrentDirectoryA_asm2c public
-
-        Call_Asm_Stack1 SetCurrentDirectoryA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure SetCurrentDirectoryA_asm2c
 
 ; (KERNEL32.dll)
 func GetTimeZoneInformation_c a0
@@ -889,16 +739,6 @@ proc VirtualFree_asm2c public
 endp ; end procedure VirtualFree_asm2c
 
 ; (KERNEL32.dll)
-func WriteFile_c a0, a1, a2, a3, a4
-proc WriteFile_asm2c public
-
-        Call_Asm_Stack5 WriteFile_c
-
-        Call_Asm_Return 5
-
-endp ; end procedure WriteFile_asm2c
-
-; (KERNEL32.dll)
 func VirtualAlloc_c a0, a1, a2, a3
 proc VirtualAlloc_asm2c public
 
@@ -949,26 +789,6 @@ proc LCMapStringW_asm2c public
 endp ; end procedure LCMapStringW_asm2c
 
 ; (KERNEL32.dll)
-func ReadFile_c a0, a1, a2, a3, a4
-proc ReadFile_asm2c public
-
-        Call_Asm_Stack5 ReadFile_c
-
-        Call_Asm_Return 5
-
-endp ; end procedure ReadFile_asm2c
-
-; (KERNEL32.dll)
-func GetFullPathNameA_c a0, a1, a2, a3
-proc GetFullPathNameA_asm2c public
-
-        Call_Asm_Stack4 GetFullPathNameA_c
-
-        Call_Asm_Return 4
-
-endp ; end procedure GetFullPathNameA_asm2c
-
-; (KERNEL32.dll)
 func SetEndOfFile_c a0
 proc SetEndOfFile_asm2c public
 
@@ -977,16 +797,6 @@ proc SetEndOfFile_asm2c public
         Call_Asm_Return 1
 
 endp ; end procedure SetEndOfFile_asm2c
-
-; (KERNEL32.dll)
-func SetFilePointer_c a0, a1, a2, a3
-proc SetFilePointer_asm2c public
-
-        Call_Asm_Stack4 SetFilePointer_c
-
-        Call_Asm_Return 4
-
-endp ; end procedure SetFilePointer_asm2c
 
 ; (KERNEL32.dll)
 func SetStdHandle_c a0, a1
@@ -1029,12 +839,12 @@ proc GetFileAttributesA_asm2c public
 endp ; end procedure GetFileAttributesA_asm2c
 
 ; (KERNEL32.dll)
-func GetCurrentProcessId_c a0
+func GetCurrentProcessId_c
 proc GetCurrentProcessId_asm2c public
 
-        Call_Asm_Stack1 GetCurrentProcessId_c
+        Call_Asm_Stack0 GetCurrentProcessId_c
 
-        Call_Asm_Return 1
+        Call_Asm_Return 0
 
 endp ; end procedure GetCurrentProcessId_asm2c
 
@@ -1109,16 +919,6 @@ proc SetConsoleCtrlHandler_asm2c public
 endp ; end procedure SetConsoleCtrlHandler_asm2c
 
 ; (KERNEL32.dll)
-func Sleep_c a0
-proc Sleep_asm2c public
-
-        Call_Asm_Stack1 Sleep_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure Sleep_asm2c
-
-; (KERNEL32.dll)
 func GetModuleFileNameA_c a0, a1, a2
 proc GetModuleFileNameA_asm2c public
 
@@ -1127,16 +927,6 @@ proc GetModuleFileNameA_asm2c public
         Call_Asm_Return 3
 
 endp ; end procedure GetModuleFileNameA_asm2c
-
-; (KERNEL32.dll)
-func GetLastError_c
-proc GetLastError_asm2c public
-
-        Call_Asm_Stack0 GetLastError_c
-
-        Call_Asm_Return 0
-
-endp ; end procedure GetLastError_asm2c
 
 ; (KERNEL32.dll)
 func RtlUnwind_c a0, a1, a2, a3
@@ -1157,16 +947,6 @@ proc LockResource_asm2c public
         Call_Asm_Return 1
 
 endp ; end procedure LockResource_asm2c
-
-; (KERNEL32.dll)
-func FindClose_c a0
-proc FindClose_asm2c public
-
-        Call_Asm_Stack1 FindClose_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure FindClose_asm2c
 
 ; (KERNEL32.dll)
 func GetModuleHandleA_c a0
@@ -1219,16 +999,6 @@ proc RegisterWindowMessageA_asm2c public
 endp ; end procedure RegisterWindowMessageA_asm2c
 
 ; (USER32.dll)
-func GetSystemMetrics_c a0
-proc GetSystemMetrics_asm2c public
-
-        Call_Asm_Stack1 GetSystemMetrics_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetSystemMetrics_asm2c
-
-; (USER32.dll)
 func GetDC_c a0
 proc GetDC_asm2c public
 
@@ -1239,86 +1009,6 @@ proc GetDC_asm2c public
 endp ; end procedure GetDC_asm2c
 
 ; (USER32.dll)
-func UpdateWindow_c a0
-proc UpdateWindow_asm2c public
-
-        Call_Asm_Stack1 UpdateWindow_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure UpdateWindow_asm2c
-
-; (USER32.dll)
-func ShowWindow_c a0, a1
-proc ShowWindow_asm2c public
-
-        Call_Asm_Stack2 ShowWindow_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure ShowWindow_asm2c
-
-; (USER32.dll)
-func CreateWindowExA_c a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11
-proc CreateWindowExA_asm2c public
-
-        Call_Asm_Stack12 CreateWindowExA_c
-
-        Call_Asm_Return 12
-
-endp ; end procedure CreateWindowExA_asm2c
-
-; (USER32.dll)
-func RegisterClassA_c a0
-proc RegisterClassA_asm2c public
-
-        Call_Asm_Stack1 RegisterClassA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure RegisterClassA_asm2c
-
-; (USER32.dll)
-func LoadCursorA_c a0, a1
-proc LoadCursorA_asm2c public
-
-        Call_Asm_Stack2 LoadCursorA_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure LoadCursorA_asm2c
-
-; (USER32.dll)
-func LoadIconA_c a0, a1
-proc LoadIconA_asm2c public
-
-        Call_Asm_Stack2 LoadIconA_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure LoadIconA_asm2c
-
-; (USER32.dll)
-func TranslateMessage_c a0
-proc TranslateMessage_asm2c public
-
-        Call_Asm_Stack1 TranslateMessage_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure TranslateMessage_asm2c
-
-; (USER32.dll)
-func DispatchMessageA_c a0
-proc DispatchMessageA_asm2c public
-
-        Call_Asm_Stack1 DispatchMessageA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure DispatchMessageA_asm2c
-
-; (USER32.dll)
 func TranslateAcceleratorA_c a0, a1, a2
 proc TranslateAcceleratorA_asm2c public
 
@@ -1327,16 +1017,6 @@ proc TranslateAcceleratorA_asm2c public
         Call_Asm_Return 3
 
 endp ; end procedure TranslateAcceleratorA_asm2c
-
-; (USER32.dll)
-func PeekMessageA_c a0, a1, a2, a3, a4
-proc PeekMessageA_asm2c public
-
-        Call_Asm_Stack5 PeekMessageA_c
-
-        Call_Asm_Return 5
-
-endp ; end procedure PeekMessageA_asm2c
 
 ; (USER32.dll)
 func SetWindowPos_c a0, a1, a2, a3, a4, a5, a6
@@ -1419,46 +1099,6 @@ proc SetTimer_asm2c public
 endp ; end procedure SetTimer_asm2c
 
 ; (USER32.dll)
-func GetAsyncKeyState_c a0, a1, a2
-proc GetAsyncKeyState_asm2c public
-
-        Call_Asm_Stack3 GetAsyncKeyState_c
-
-        Call_Asm_Return 3
-
-endp ; end procedure GetAsyncKeyState_asm2c
-
-; (USER32.dll)
-func ShowCursor_c a0
-proc ShowCursor_asm2c public
-
-        Call_Asm_Stack1 ShowCursor_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure ShowCursor_asm2c
-
-; (USER32.dll)
-func GetCursorPos_c a0
-proc GetCursorPos_asm2c public
-
-        Call_Asm_Stack1 GetCursorPos_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetCursorPos_asm2c
-
-; (USER32.dll)
-func SetCursorPos_c a0, a1
-proc SetCursorPos_asm2c public
-
-        Call_Asm_Stack2 SetCursorPos_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure SetCursorPos_asm2c
-
-; (USER32.dll)
 func ClientToScreen_c a0, a1
 proc ClientToScreen_asm2c public
 
@@ -1529,26 +1169,6 @@ proc ReleaseDC_asm2c public
 endp ; end procedure ReleaseDC_asm2c
 
 ; (USER32.dll)
-func PostQuitMessage_c a0
-proc PostQuitMessage_asm2c public
-
-        Call_Asm_Stack1 PostQuitMessage_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure PostQuitMessage_asm2c
-
-; (USER32.dll)
-func DefWindowProcA_c a0, a1, a2, a3
-proc DefWindowProcA_asm2c public
-
-        Call_Asm_Stack4 DefWindowProcA_c
-
-        Call_Asm_Return 4
-
-endp ; end procedure DefWindowProcA_asm2c
-
-; (USER32.dll)
 func InvalidateRgn_c a0, a1, a2
 proc InvalidateRgn_asm2c public
 
@@ -1588,16 +1208,6 @@ proc GetUpdateRect_asm2c public
 
 endp ; end procedure GetUpdateRect_asm2c
 
-; (USER32.dll)
-func MessageBoxA_c a0, a1, a2, a3
-proc MessageBoxA_asm2c public
-
-        Call_Asm_Stack4 MessageBoxA_c
-
-        Call_Asm_Return 4
-
-endp ; end procedure MessageBoxA_asm2c
-
 ; (GDI32.dll)
 func GetRegionData_c a0, a1, a2
 proc GetRegionData_asm2c public
@@ -1627,16 +1237,6 @@ proc GetDeviceCaps_asm2c public
         Call_Asm_Return 2
 
 endp ; end procedure GetDeviceCaps_asm2c
-
-; (GDI32.dll)
-func DeleteObject_c a0
-proc DeleteObject_asm2c public
-
-        Call_Asm_Stack1 DeleteObject_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure DeleteObject_asm2c
 
 ; (GDI32.dll)
 func CreateRectRgn_c a0, a1, a2, a3

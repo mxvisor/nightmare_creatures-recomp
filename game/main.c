@@ -6,8 +6,8 @@
  *  Permission is hereby granted, free of charge, to any person obtaining a copy of
  *  this software and associated documentation files (the "Software"), to deal in
  *  the Software without restriction, including without limitation the rights to
- *  use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
- *  the Software, and to permit persons to whom the Software is furnished to do
+ *  use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ *  of the Software, and to permit persons to whom the Software is furnished to do
  *  so, subject to the following conditions:
  *
  *  The above copyright notice and this permission notice shall be included in all
@@ -23,11 +23,6 @@
  *
  */
 
-/* The port's main, a Win32 port's minus what has no counterpart yet:
- * no config file reader (Game_ReadConfig), no WinApi-side command line or
- * tick init (Winapi_SetCommandLine, Winapi_InitTicks), no runtime VFS
- * (Game_RuntimeInit) - the WinApi shim grows them as the guest asks. */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -42,16 +37,30 @@
 
 #include "audio.h"
 #include "display.h"
+#include "Game_config.h"
 #include "Game_memory.h"
 #include "Game_thread.h"
 #include "input.h"
 #include "main.h"
+#include "Game_runtime.h"
 #include "touchgamepad.h"
+#include "WinApi-kernel32.h"
+#include "WinApi-dinput.h"
+
+#if defined(_WIN32)
+#include <windows.h>
+#endif
+
+#if defined(__ANDROID__)
+#include <android/log.h>
+#include <pthread.h>
+#include <stdint.h>
+#include <unistd.h>
+#endif
 
 void Game_SetMainArgs(int argc, char *argv[]);
 
-/* Albion/Warcraft Game_CleanState minus display/semaphore pieces this port
- * does not own. */
+/* Albion/Warcraft Game_CleanState minus display/semaphore pieces this port does not own. */
 void Game_CleanState(int imm)
 {
     int i;
@@ -90,9 +99,9 @@ static int ScaledWidth, ScaledHeight;
 
 /* The window, sized by display/pc.c's Init_Display2, and what the flip thread
  * draws into: Game_TextureData, Render_Width x Render_Height 32-bit pixels.
- * The recompiled Windows program will draw through DirectDraw into a window
- * of its own (the WinApi shim), so this one stays hidden: shown, it would be
- * a second, black window that covers the game and takes the mouse. */
+ * The recompiled Windows program draws through DirectDraw into a window of its
+ * own (WinApi-ddraw.c), so this one stays hidden: shown, it would be a second,
+ * black window that covers the game and takes the mouse. */
 static int Game_Display_Create(void)
 {
     Game_Window = SDL_CreateWindow("Nightmare Creatures", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
@@ -197,6 +206,94 @@ void Game_Display_Flip(void)
     SDL_RenderPresent(Game_Renderer);
 }
 
+/* the player closed the window: the game's stop is not an error to report */
+#ifdef __cplusplus
+extern "C"
+#endif
+void Winapi_SetCommandLine(int argc, char *argv[]);
+
+#if defined(_WIN32)
+/* A GUI program (-mwindows) starts without a console.  Unless the caller
+ * gave it somewhere to write, the game's messages (stdout) and the port's
+ * (stderr) go to nightmare-creatures.log in the write root; the game's own
+ * listing of C:\ skips the name, which is not 8.3. */
+static char Log_Path[MAX_PATH];
+static int Log_Has_Stdout;
+
+static int Has_Std_Handle(DWORD which)
+{
+    HANDLE handle = GetStdHandle(which);
+    return handle != NULL && handle != INVALID_HANDLE_VALUE && GetFileType(handle) != FILE_TYPE_UNKNOWN;
+}
+
+static void Log_Open(void)
+{
+    int has_stdout = Has_Std_Handle(STD_OUTPUT_HANDLE);
+    int has_stderr = Has_Std_Handle(STD_ERROR_HANDLE);
+    FILE *log;
+    int length;
+
+    if ((has_stdout && has_stderr) || Game_SelectWriteRoot() != 0) return;
+    CreateDirectoryA(Game_WriteRoot(), NULL);
+    length = snprintf(Log_Path, sizeof(Log_Path), "%s\\nightmare-creatures.log", Game_WriteRoot());
+    if (length < 0 || length >= (int)sizeof(Log_Path) || (log = fopen(Log_Path, "w")) == NULL)
+    {
+        Log_Path[0] = 0;
+        return;
+    }
+    fclose(log);
+    for (char *separator = Log_Path; *separator != 0; separator++)
+    {
+        if (*separator == '/') *separator = '\\';
+    }
+
+    /* both in append mode and unbuffered, so their lines keep their order */
+    if (!has_stdout && freopen(Log_Path, "a", stdout) != NULL)
+    {
+        setvbuf(stdout, NULL, _IONBF, 0);
+        Log_Has_Stdout = 1;
+    }
+    if (!has_stderr && freopen(Log_Path, "a", stderr) != NULL) setvbuf(stderr, NULL, _IONBF, 0);
+}
+
+/* The last lines of the log, which say why the game stopped: its console
+ * messages and the port's. */
+static void Log_Show(void)
+{
+    char buffer[4096];
+    char text[sizeof(buffer) + MAX_PATH + 64];
+    char *lines[256];
+    int count = 0, first;
+    size_t length;
+    long size;
+    FILE *log = fopen(Log_Path, "rb");
+
+    if (log == NULL) return;
+    fseek(log, 0, SEEK_END);
+    size = ftell(log);
+    fseek(log, (size >= (long)sizeof(buffer)) ? size - (long)(sizeof(buffer) - 1) : 0, SEEK_SET);
+    length = fread(buffer, 1, sizeof(buffer) - 1, log);
+    fclose(log);
+    buffer[length] = 0;
+
+    for (char *line = strtok(buffer, "\r\n"); line != NULL && count < 256; line = strtok(NULL, "\r\n"))
+    {
+        lines[count++] = line;
+    }
+    first = (size >= (long)sizeof(buffer)) ? 1 : 0;   /* a cut line */
+    if (count - first > 12) first = count - 12;
+
+    text[0] = 0;
+    for (int index = first; index < count; index++)
+    {
+        strncat(text, lines[index], sizeof(text) - strlen(text) - 3);
+        strcat(text, "\r\n");
+    }
+    snprintf(text + strlen(text), sizeof(text) - strlen(text), "\r\nThe whole output is in %s", Log_Path);
+    MessageBoxA(NULL, text, "Nightmare Creatures", MB_OK | MB_ICONERROR);
+}
+#endif
+
 /* The port's own options, as X-Com's: --config-file=FILE.  They are taken out
  * of argv, which goes on to the game's switch parser (/D, /T, ...). */
 static int Game_ReadArgs(int argc, char *argv[])
@@ -227,6 +324,10 @@ static int Game_Run(int argc, char *argv[])
     Init_Display();
     Init_Audio();
     Init_Input();
+
+    Game_ReadConfig();
+
+    Winapi_InitTicks();
 
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_TIMER) != 0)
     {
@@ -265,9 +366,22 @@ static int Game_Run(int argc, char *argv[])
     }
 #endif
 
+    if (Game_RuntimeInit() != 0)
+    {
+        fprintf(stderr, "Could not initialize the runtime: %s\n", SDL_GetError());
+        x86_deinit_malloc();
+        Game_Display_Destroy();
+        SDL_Quit();
+        return 1;
+    }
+
+    fprintf(stderr, "Game_RuntimeInit complete, data_root='%s'\n", Game_DataRoot());
+
     Game_SetMainArgs(argc, argv);
+    Winapi_SetCommandLine(argc, argv);
     Game_Event_Loop();
 
+    Game_RuntimeDeinit();
     x86_deinit_malloc();
     Cleanup_Input();
     Cleanup_Audio();
@@ -277,7 +391,72 @@ static int Game_Run(int argc, char *argv[])
     return Game_ExitCode;
 }
 
+#if defined(__ANDROID__)
+/* stdout/stderr of an Android app go nowhere; pump them into logcat so
+   `adb logcat -s NightmareCreatures` shows what the port prints.  The paths the
+   NightmareCreaturesActivity created are handed to the runtime through the same
+   environment the desktop uses. */
+static void *game_log_pump(void *arg)
+{
+    int fd = (int)(intptr_t)arg;
+    char buf[512];
+    ssize_t got;
+
+    while ((got = read(fd, buf, sizeof(buf) - 1)) > 0)
+    {
+        buf[got] = '\0';
+        __android_log_write(ANDROID_LOG_INFO, "NightmareCreatures", buf);
+    }
+    return NULL;
+}
+
+static void game_android_setup(void)
+{
+    int fds[2];
+    const char *base;
+    char path[4096];
+    pthread_t thread;
+
+    if (pipe(fds) == 0)
+    {
+        dup2(fds[1], STDOUT_FILENO);
+        dup2(fds[1], STDERR_FILENO);
+        close(fds[1]);
+        if (pthread_create(&thread, NULL, game_log_pump, (void *)(intptr_t)fds[0]) == 0)
+        {
+            pthread_detach(thread);
+        }
+    }
+    setvbuf(stdout, NULL, _IONBF, 0);
+    setvbuf(stderr, NULL, _IONBF, 0);
+
+    base = SDL_AndroidGetInternalStoragePath();
+    if (base != NULL)
+    {
+        snprintf(path, sizeof(path), "%s/game", base);
+        setenv("GAME_DATA_DIR", path, 1);
+        snprintf(path, sizeof(path), "%s/write", base);
+        setenv("GAME_WRITE_ROOT", path, 1);
+    }
+}
+#endif
+
 int main(int argc, char *argv[])
 {
-    return Game_Run(argc, argv);
+    int code;
+
+#if defined(_WIN32)
+    Log_Open();
+#endif
+#if defined(__ANDROID__)
+    game_android_setup();
+#endif
+    code = Game_Run(argc, argv);
+#if defined(_WIN32)
+    /* Quit ends the game with ExitProcess(0); the port returns 1 when it
+     * cannot start, and anything else is the game stopping on an error.
+     * Closing the window stops the game too, and says nothing. */
+    if (Log_Has_Stdout && !Game_QuitRequested && code != 0) Log_Show();
+#endif
+    return code;
 }

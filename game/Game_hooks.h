@@ -12,4 +12,10 @@
 /* the port's environment variables: GAME_ENV("DATA_DIR") is $NC_DATA_DIR */
 #define GAME_ENV(name) "NC_" name
 
+/* a directory on the CD that tells a copy of the disc from an installed game */
+#define GAME_CD_MARKER "SPLASH"
+
+/* files that tell the game directory */
+#define GAME_DATA_MARKERS "NC.EXE"
+
 #endif /* _GAME_HOOKS_H_INCLUDED_ */

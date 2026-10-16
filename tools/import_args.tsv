@@ -1,6 +1,8 @@
 # title: Nightmare Creatures
 # exe: NC.EXE
 # extern: yes
+# handwritten: skip
+# stubs: yes
 DirectInputCreateA	DINPUT.dll	4
 joyConfigChanged	WINMM.dll	1
 joyGetDevCapsA	WINMM.dll	3
@@ -10,7 +12,7 @@ mciGetErrorStringA	WINMM.dll	3
 DirectDrawCreate	DDRAW.dll	3
 DirectDrawEnumerateA	DDRAW.dll	2
 DirectSoundCreate	DSOUND.dll	3
-GetCurrentProcess	KERNEL32.dll	1
+GetCurrentProcess	KERNEL32.dll	0
 WaitForSingleObject	KERNEL32.dll	2
 GetProfileStringA	KERNEL32.dll	5
 SetThreadPriority	KERNEL32.dll	2
@@ -18,7 +20,7 @@ SetPriorityClass	KERNEL32.dll	2
 CreateThread	KERNEL32.dll	6
 CreateSemaphoreA	KERNEL32.dll	4
 GetThreadPriority	KERNEL32.dll	1
-GetCurrentThread	KERNEL32.dll	1
+GetCurrentThread	KERNEL32.dll	0
 SuspendThread	KERNEL32.dll	1
 ReleaseSemaphore	KERNEL32.dll	3
 MapViewOfFile	KERNEL32.dll	5
@@ -33,7 +35,7 @@ GetVolumeInformationA	KERNEL32.dll	8
 GetPriorityClass	KERNEL32.dll	1
 GetDriveTypeA	KERNEL32.dll	1
 GetSystemDirectoryA	KERNEL32.dll	2
-GetSystemDefaultLangID	KERNEL32.dll	1
+GetSystemDefaultLangID	KERNEL32.dll	0
 GlobalFree	KERNEL32.dll	1
 GlobalLock	KERNEL32.dll	1
 GlobalAlloc	KERNEL32.dll	2
@@ -44,7 +46,7 @@ GlobalSize	KERNEL32.dll	1
 GlobalMemoryStatus	KERNEL32.dll	1
 GlobalCompact	KERNEL32.dll	1
 lstrcpyA	KERNEL32.dll	2
-GetTickCount	KERNEL32.dll	1
+GetTickCount	KERNEL32.dll	0
 FreeLibrary	KERNEL32.dll	1
 GetProcAddress	KERNEL32.dll	2
 LoadLibraryA	KERNEL32.dll	1
@@ -60,7 +62,7 @@ GetVersion	KERNEL32.dll	0
 HeapAlloc	KERNEL32.dll	3
 HeapSize	KERNEL32.dll	3
 HeapFree	KERNEL32.dll	3
-LoadResource	KERNEL32.dll	7
+LoadResource	KERNEL32.dll	2
 ResumeThread	KERNEL32.dll	1
 FileTimeToSystemTime	KERNEL32.dll	2
 FileTimeToLocalFileTime	KERNEL32.dll	2
@@ -103,7 +105,7 @@ SetStdHandle	KERNEL32.dll	2
 RaiseException	KERNEL32.dll	4
 FlushFileBuffers	KERNEL32.dll	1
 GetFileAttributesA	KERNEL32.dll	1
-GetCurrentProcessId	KERNEL32.dll	1
+GetCurrentProcessId	KERNEL32.dll	0
 SetUnhandledExceptionFilter	KERNEL32.dll	1
 IsBadReadPtr	KERNEL32.dll	2
 IsBadWritePtr	KERNEL32.dll	2
@@ -142,7 +144,7 @@ GetClassNameA	USER32.dll	3
 EnumWindows	USER32.dll	2
 KillTimer	USER32.dll	2
 SetTimer	USER32.dll	4
-GetAsyncKeyState	USER32.dll	3
+GetAsyncKeyState	USER32.dll	1
 ShowCursor	USER32.dll	1
 GetCursorPos	USER32.dll	1
 SetCursorPos	USER32.dll	2
