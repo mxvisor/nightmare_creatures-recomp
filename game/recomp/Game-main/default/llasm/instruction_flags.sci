@@ -30,9 +30,6 @@ loc_403094,0x08,0x00 ; jmp    0x4032e4
 loc_4032E4,0x00,0x08 ; jne    0x403569
 
 
-; 0x410A00 needs FL_SIGN | FL_OVERFLOW across a region boundary
-loc_4109CA,0x30,0x00 ; jl     0x4109e5
-loc_410A00,0x00,0x30 ; jl     0x410a19
 
 
 ; 0x4177EC needs FL_ZERO across a region boundary
@@ -423,8 +420,6 @@ loc_403229,0x01,0x00 ; cmp    dl,BYTE PTR [eax+0x1f]
 loc_4032E1,0x08,0x00 ; test   ah,0x80
 
 
-; 0x410A00 needs FL_SIGN | FL_OVERFLOW across a region boundary
-loc_4109FE,0x30,0x00 ; cmp    esi,ecx
 
 
 ; 0x42231C needs FL_ZERO across a region boundary
