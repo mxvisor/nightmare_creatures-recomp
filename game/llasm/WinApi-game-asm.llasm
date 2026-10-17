@@ -599,16 +599,6 @@ proc ClientToScreen_asm2c public
 endp ; end procedure ClientToScreen_asm2c
 
 ; (USER32.dll)
-func GetKeyboardState_c a0
-proc GetKeyboardState_asm2c public
-
-        Call_Asm_Stack1 GetKeyboardState_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetKeyboardState_asm2c
-
-; (USER32.dll)
 func DestroyAcceleratorTable_c a0
 proc DestroyAcceleratorTable_asm2c public
 

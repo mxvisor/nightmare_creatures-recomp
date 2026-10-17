@@ -23,8 +23,7 @@
  */
 
 /* The Win32 imports of Nightmare Creatures that neither the SDK's winapi layer
- * nor its WinApi-process.c provide: the drives (C: and the CD on D:) and the
- * keyboard state.
+ * nor its WinApi-process.c provide: the drives (C: and the CD on D:).
  *
  * Guest pointers: the recompiled code stores 32-bit addresses (host value
  * minus pointer_offset).  Arguments arrive as raw uint32_t. */
@@ -34,7 +33,6 @@
 #include "Game_memory.h"
 #include "Game_cdrom.h"
 
-#include <SDL.h>
 #include <ctype.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -50,45 +48,6 @@ extern "C" {
 #else
 #define GUEST_MEM(a) ((void *)(uintptr_t)(a))
 #endif
-
-/* ---------------------------------------------------------------- keyboard */
-
-/* GetKeyboardState: 256 bytes, the high bit of the byte of a virtual key is
- * set while the key is down, the low bit of a toggle key while it is on.  The
- * game polls it to cancel a movie, so the bytes must never stay unwritten. */
-uint32_t CCALL GetKeyboardState_c(uint32_t a0)
-{
-    uint8_t *state = (uint8_t *)GUEST_MEM(a0);
-    const uint8_t *keys;
-    SDL_Keymod mods = SDL_GetModState();
-    int count = 0, sc;
-
-    if (state == NULL) return 0;
-    memset(state, 0, 256);
-    keys = SDL_GetKeyboardState(&count);
-    for (sc = 0; sc < count; sc++)
-    {
-        SDL_Keycode key;
-        if (!keys[sc]) continue;
-        key = SDL_GetKeyFromScancode((SDL_Scancode)sc);
-        if (key >= 'a' && key <= 'z') state[key - 'a' + 'A'] = 0x80;
-        else if (key >= '0' && key <= '9') state[key] = 0x80;
-        else if (key == SDLK_SPACE) state[0x20] = 0x80;
-        else if (key == SDLK_RETURN) state[0x0D] = 0x80;
-        else if (key == SDLK_ESCAPE) state[0x1B] = 0x80;
-        else if (key == SDLK_BACKSPACE) state[0x08] = 0x80;
-        else if (key == SDLK_TAB) state[0x09] = 0x80;
-        else if (key == SDLK_LEFT) state[0x25] = 0x80;
-        else if (key == SDLK_UP) state[0x26] = 0x80;
-        else if (key == SDLK_RIGHT) state[0x27] = 0x80;
-        else if (key == SDLK_DOWN) state[0x28] = 0x80;
-    }
-    if (mods & KMOD_SHIFT) state[0x10] = 0x80;
-    if (mods & KMOD_CTRL) state[0x11] = 0x80;
-    if (mods & KMOD_ALT) state[0x12] = 0x80;
-    if (mods & KMOD_CAPS) state[0x14] = 0x01;
-    return 1;
-}
 
 /* ------------------------------------------------------------------ drives */
 
