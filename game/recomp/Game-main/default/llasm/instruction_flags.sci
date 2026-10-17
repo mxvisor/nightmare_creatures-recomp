@@ -473,3 +473,26 @@ loc_4B1061,0x01,0x00 ; cmp    edi,eax
 
 ; 0x4B21B6 needs FL_ZERO across a region boundary
 loc_4B21B3,0x08,0x00 ; cmp    bl,0x30
+
+
+; 0x4A18D1 and 0x4A275D read FL_ZERO that the callee leaves: __fload_withFB (0x4A91A5)
+; and __checkTOS_withFB (0x4A91E8) of the CRT return the result of their last compare
+; (flagfix.py leaves the flags of a callee alone); without it __CIacos took the NaN branch
+; at random, and CINE_ModifyRGB produced pure blue pixels
+loc_4A91B6,0x08,0x00 ; ret
+loc_4A91E7,0x08,0x00 ; ret
+loc_4A91F8,0x08,0x08 ; ret
+loc_4A91FD,0x08,0x00 ; ret
+
+
+; 0x4A91B4 needs FL_ZERO across a region boundary
+loc_4A91B2,0x08,0x00 ; je     0x4a91b7
+loc_4A91B4,0x00,0x08 ; fld    QWORD PTR [edx]
+
+
+; 0x4A91F8 needs FL_ZERO across a region boundary
+loc_4A91F6,0x08,0x00 ; je     0x4a91f9
+
+
+; 0x4A91F9 needs FL_ZERO across a region boundary
+loc_4A91F9,0x00,0x08 ; mov    eax,DWORD PTR [esp+0x8]
