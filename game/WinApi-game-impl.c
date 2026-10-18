@@ -30,6 +30,7 @@
 
 #include "WinApi-game.h"
 #include "WinApi.h"
+#include "WinApi-kernel32.h"
 #include "Game_memory.h"
 #include "Game_cdrom.h"
 
@@ -57,9 +58,10 @@ extern "C" {
 
 uint32_t CCALL GetLogicalDriveStringsA_c(uint32_t a0, uint32_t a1)
 {
-    static const char with_cd[] = "C:\\\0D:\\\0";
+    char with_cd[] = "C:\\\0D:\\\0";
     static const char without_cd[] = "C:\\\0";
     const char *drives = Game_CdPresent() ? with_cd : without_cd;
+    with_cd[4] = Winapi_CdDriveLetter();
     uint32_t length = Game_CdPresent() ? sizeof(with_cd) - 1 : sizeof(without_cd) - 1;
 
     /* the strings and the final empty one; without room: the size needed */
@@ -77,7 +79,7 @@ uint32_t CCALL GetDriveTypeA_c(uint32_t a0)
     drive = (char)toupper((unsigned char)root[0]);
     if (root[0] == 0 || root[1] != ':') return 1; /* DRIVE_NO_ROOT_DIR */
     if (drive == 'C') return 3; /* DRIVE_FIXED */
-    if (drive == 'D' && Game_CdPresent()) return 5; /* DRIVE_CDROM */
+    if (drive == Winapi_CdDriveLetter() && Game_CdPresent()) return 5; /* DRIVE_CDROM */
     return 1;
 }
 
@@ -107,23 +109,23 @@ uint32_t CCALL GetVolumeInformationA_c(uint32_t a0, uint32_t a1, uint32_t a2, ui
     char drive = root != NULL ? (char)toupper((unsigned char)root[0]) : 'C';
     char label[33];
 
-    if (drive != 'C' && !(drive == 'D' && Game_CdPresent()))
+    if (drive != 'C' && !(drive == Winapi_CdDriveLetter() && Game_CdPresent()))
     {
         Winapi_SetLastError(3); /* ERROR_PATH_NOT_FOUND */
         return 0;
     }
-    if (drive == 'D') cd_volume_label(label, sizeof(label));
+    if (drive == Winapi_CdDriveLetter()) cd_volume_label(label, sizeof(label));
     else label[0] = 0;
     if (a1 != 0 && a2 != 0)
     {
         snprintf((char *)GUEST_MEM(a1), a2, "%s", label);
     }
-    if (a3 != 0) *(uint32_t *)GUEST_MEM(a3) = drive == 'D' ? 0x0000CD01u : 0x12345678u;
-    if (a4 != 0) *(uint32_t *)GUEST_MEM(a4) = drive == 'D' ? 110 : 255;
-    if (a5 != 0) *(uint32_t *)GUEST_MEM(a5) = drive == 'D' ? 0x00000004u : 0x00000003u;
+    if (a3 != 0) *(uint32_t *)GUEST_MEM(a3) = drive != 'C' ? 0x0000CD01u : 0x12345678u;
+    if (a4 != 0) *(uint32_t *)GUEST_MEM(a4) = drive != 'C' ? 110 : 255;
+    if (a5 != 0) *(uint32_t *)GUEST_MEM(a5) = drive != 'C' ? 0x00000004u : 0x00000003u;
     if (a6 != 0 && a7 != 0)
     {
-        snprintf((char *)GUEST_MEM(a6), a7, "%s", drive == 'D' ? "CDFS" : "FAT32");
+        snprintf((char *)GUEST_MEM(a6), a7, "%s", drive != 'C' ? "CDFS" : "FAT32");
     }
     return 1;
 }
