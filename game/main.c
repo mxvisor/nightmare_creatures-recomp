@@ -46,6 +46,8 @@
 #include "touchgamepad.h"
 #include "WinApi-kernel32.h"
 #include "WinApi-dinput.h"
+#include "WinApi-d3d.h"
+#include "WinApi-registry.h"
 
 #if defined(_WIN32)
 #include <windows.h>
@@ -211,6 +213,26 @@ void Game_Display_Flip(void)
 extern "C"
 #endif
 void Winapi_SetCommandLine(int argc, char *argv[]);
+
+/* What the installed game finds in the registry (HKLM\SOFTWARE\<publisher>\Nightmare Creatures):
+ * the 3D settings its setup wrote.  EnableHAL decides if the game offers the Direct3D renderer
+ * (the command line -PC and -D3D choose among the renderers it offers).  The publisher is
+ * Kalisto in the original and Activision in the later builds. */
+static void Game_RegistryInit(void)
+{
+    static const char *const keys[] = {
+        "HKLM\\SOFTWARE\\Kalisto\\Nightmare Creatures\\HAL",
+        "HKLM\\SOFTWARE\\Activision\\Nightmare Creatures\\HAL"
+    };
+    unsigned i;
+
+    for (i = 0; i < sizeof(keys) / sizeof(keys[0]); i++)
+    {
+        Winapi_RegistrySetDword(keys[i], "EnableHAL", Winapi_Direct3DEnabled() ? 1 : 0);
+        Winapi_RegistrySetDword(keys[i], "ZBuffer", 1);
+        Winapi_RegistrySetDword(keys[i], "Animations", 1);
+    }
+}
 
 #if defined(_WIN32)
 /* A GUI program (-mwindows) starts without a console.  Unless the caller
@@ -379,6 +401,7 @@ static int Game_Run(int argc, char *argv[])
 
     Game_SetMainArgs(argc, argv);
     Winapi_SetCommandLine(argc, argv);
+    Game_RegistryInit();
     Game_Event_Loop();
 
     Game_RuntimeDeinit();
