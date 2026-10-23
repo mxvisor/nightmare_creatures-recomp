@@ -32,8 +32,8 @@ DATA/, CRH/, SPLASH/, DIRECTX/
                         game's data (DATA/MAP*, DATA/PIC, DATA/WAV,
                         DATA/NCSETUP.INI, CRH/*.CRH, ...)
 AUDIO/                  the CD's audio tracks and their cue sheet;
-                        empty for now, the disc image available to this
-                        build has no CD audio tracks (see "Music")
+                        the tracks come from a disc image that has them
+                        (see "Music")
 readme-Linux.txt        this file
 
 Nothing is installed: the directory the archive is unpacked into is
@@ -54,10 +54,11 @@ nothing outside its directory yet.
 Music
 -----
 
-The game's music is the CD's audio tracks. This build's disc image
-(nightmare_creatures.cue) is a single data track, so there are no
-tracks to ship and AUDIO/ holds an empty cue sheet. With tracks
-present, AUDIO/ looks like this:
+The game's music is the CD's audio tracks, played through its MCI
+cdaudio commands. The port's disc image has to carry them: the redump of
+the USA disc (one file per track, 24 audio tracks) does, and its data is
+the same as the old single-track image's. The archive's AUDIO/ then holds
+the tracks as ogg files and their cue sheet:
 
 FILE "track02.ogg" OGG
   TRACK 02 AUDIO
@@ -67,7 +68,8 @@ FILE "track03.ogg" OGG
     INDEX 01 00:00:00
 ...
 
-Without them there is no music.
+An archive made from a disc image with only the data track has an empty
+cue sheet and no music. Music=off in the cfg (or NC_NOMUSIC=1) turns it off.
 
 
 Configuration

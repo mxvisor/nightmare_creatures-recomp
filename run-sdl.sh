@@ -9,6 +9,8 @@ PROG=nightmare-creatures
 ENVP=NC
 DATA_DEFAULT="$GAME_REPO/../iso/iso_unpacked/DATA"
 DATA_MARKER=NC.EXE
-CD_DEFAULT="$GAME_REPO/../iso/nightmare_creatures.cue"
+# the redump with the audio tracks, else the image of the data track alone
+CD_DEFAULT="$GAME_REPO/../iso/Nightmare Creatures (USA)/Nightmare Creatures (USA).cue"
+[ -f "$CD_DEFAULT" ] || CD_DEFAULT="$GAME_REPO/../iso/nightmare_creatures.cue"
 
 run_native "$@"
