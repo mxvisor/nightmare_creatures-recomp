@@ -30,6 +30,11 @@
 /* what the game asks GetProcAddress for besides the SDK's own list: DirectInput */
 #define GAME_EXTRA_PROCS(X) X(DirectInputCreateA)
 
+/* the port offers the game Direct3D (the config's 3D= and NC_D3D choose the renderer);
+ * the game takes its Direct3D device with -D3D */
+#define GAME_DIRECT3D 1
+#define GAME_DIRECT3D_ARG "-D3D"
+
 /* Game_winmain.c: after the winapi layer is up (WinApi-game-impl.c) */
 void Game_WinStart(void);
 #define GAME_WIN_START() Game_WinStart()
