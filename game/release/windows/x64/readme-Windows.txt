@@ -56,10 +56,9 @@ Music
 -----
 
 The game's music is the CD's audio tracks, played through its MCI
-cdaudio commands. The port's disc image has to carry them: the redump of
-the USA disc (one file per track, 24 audio tracks) does, and its data is
-the same as the old single-track image's. The archive's AUDIO/ then holds
-the tracks as ogg files and their cue sheet:
+cdaudio commands. The port's disc image has to carry them: the full image
+(the data track and the 24 audio tracks) does. The archive's AUDIO/ then
+holds the tracks as ogg files and their cue sheet:
 
 FILE "track02.ogg" OGG
   TRACK 02 AUDIO
