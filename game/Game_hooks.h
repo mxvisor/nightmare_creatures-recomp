@@ -6,6 +6,9 @@
 /* argv[0] of the guest's main: the original's file name */
 #define GAME_MAIN_FILENAME "NC.EXE"
 
+#define GAME_CONFIG_FILENAME "NightmareCreatures.cfg"
+#define GAME_LOG_FILE "nightmare-creatures.log"
+
 /* the game's name in the port's messages */
 #define GAME_NAME "Nightmare Creatures"
 
@@ -26,5 +29,9 @@
 
 /* what the game asks GetProcAddress for besides the SDK's own list: DirectInput */
 #define GAME_EXTRA_PROCS(X) X(DirectInputCreateA)
+
+/* Game_winmain.c: after the winapi layer is up (WinApi-game-impl.c) */
+void Game_WinStart(void);
+#define GAME_WIN_START() Game_WinStart()
 
 #endif /* _GAME_HOOKS_H_INCLUDED_ */

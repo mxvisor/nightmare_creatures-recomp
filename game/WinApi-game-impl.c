@@ -33,6 +33,9 @@
 #include "WinApi-kernel32.h"
 #include "Game_memory.h"
 #include "Game_cdrom.h"
+#include "Game_runtime.h"
+#include "WinApi-d3d.h"
+#include "WinApi-registry.h"
 
 #include <ctype.h>
 #include <stdint.h>
@@ -133,3 +136,35 @@ uint32_t CCALL GetVolumeInformationA_c(uint32_t a0, uint32_t a1, uint32_t a2, ui
 #ifdef __cplusplus
 }
 #endif
+
+/* What the installed game finds in the registry (HKLM\SOFTWARE\<publisher>\Nightmare Creatures):
+ * the 3D settings its setup wrote.  EnableHAL decides if the game offers the Direct3D renderer
+ * (the command line -PC and -D3D choose among the renderers it offers).  The publisher is
+ * Kalisto in the original and Activision in the later builds. */
+static void Game_RegistryInit(void)
+{
+    static const char *const keys[] = {
+        "HKLM\\SOFTWARE\\Kalisto\\Nightmare Creatures\\HAL",
+        "HKLM\\SOFTWARE\\Activision\\Nightmare Creatures\\HAL"
+    };
+    unsigned i;
+
+    for (i = 0; i < sizeof(keys) / sizeof(keys[0]); i++)
+    {
+        Winapi_RegistrySetDword(keys[i], "EnableHAL", Winapi_Direct3DEnabled() ? 1 : 0);
+        Winapi_RegistrySetDword(keys[i], "ZBuffer", 1);
+        Winapi_RegistrySetDword(keys[i], "Animations", 1);
+    }
+}
+
+
+void Game_WinStart(void)
+{
+    fprintf(stderr, "Game_RuntimeInit complete, data_root='%s'\n", Game_DataRoot());
+    if (Winapi_Direct3DEnabled())
+        fprintf(stderr, "Renderer: Direct3D (%s)\n", Winapi_Direct3DGL() ? "OpenGL" : "software");
+    else
+        fprintf(stderr, "Renderer: DirectDraw (software)\n");
+
+    Game_RegistryInit();
+}
