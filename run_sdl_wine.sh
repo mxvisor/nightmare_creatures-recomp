@@ -10,6 +10,5 @@ ENVP=NC
 DATA_DEFAULT="$GAME_REPO/../iso/iso_unpacked/DATA"
 DATA_MARKER=NC.EXE
 CD_DEFAULT="$GAME_REPO/../iso/nightmare_creatures.cue"
-WINE_NAME=nightmare-creatures-wine
 
 run_wine "$@"
