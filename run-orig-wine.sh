@@ -6,6 +6,6 @@ GAME_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$GAME_REPO/SR-SDK/tools/run_orig_common.sh"
 
 ENVP=NC
-WIN_EXE=DATA/NC.EXE
+WIN_EXE=NC.EXE
 
 run_orig_wine "$@"

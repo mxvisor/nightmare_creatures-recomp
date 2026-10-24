@@ -15,14 +15,13 @@
 /* the port's environment variables: GAME_ENV("DATA_DIR") is $NC_DATA_DIR */
 #define GAME_ENV(name) "NC_" name
 
-/* a directory on the CD that tells a copy of the disc from an installed game */
-#define GAME_CD_MARKER "SPLASH"
+/* a directory the game reads from the CD (the movies; the install leaves it
+ * there): the game directory holding it is also the disc (a portable copy) */
+#define GAME_CD_MARKER "CRH"
 
 /* files that tell the game directory */
 #define GAME_DATA_MARKERS "NC.EXE"
 
-/* NC.EXE lies in DATA/ of the disc: NC_DATA_DIR may name a copy of the disc */
-#define GAME_DATA_SUBDIR "DATA"
 
 /* NC.EXE cuts its file name off at the last backslash (GetModuleFileNameA) */
 #define GAME_MODULE_PATH_SEP "\\"

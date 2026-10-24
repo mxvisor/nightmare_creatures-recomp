@@ -6,10 +6,11 @@ the first level, with the Direct3D renderer or without it. Sound, music
 and the later levels have not been checked. What follows describes this
 archive as it is now.
 
-This is a static recompilation of the game's NC.EXE (DATA/NC.EXE, a
-Windows 95 executable); it replaces NC.EXE, which is not needed to run
-it. The original CD is still required: the archive carries a copy of
-its files (see "What is in this archive").
+This is a static recompilation of the game's NC.EXE (DATA/NC.EXE of the
+CD, a Windows 95 executable); it replaces NC.EXE, which is not needed to
+run it. The CD is not needed: the archive carries the game's directory as
+its installer makes it, with what the game reads from the CD (see "What
+is in this archive").
 
 
 Libraries
@@ -26,10 +27,13 @@ What is in this archive
 nightmare-creatures.exe the port
 NightmareCreatures.cfg  the port's settings (see "Configuration")
 *.dll                    the libraries above
-DATA/, CRH/, SPLASH/, DIRECTX/
-                        the disc's files, as the CD carries them: the
-                        game's data (DATA/MAP*, DATA/PIC, DATA/WAV,
-                        DATA/NCSETUP.INI, CRH/*.CRH, ...)
+NC.EXE, NCSETUP.*, MAP*/, PIC/, WAV/, HELP/
+                        the game, as its installer puts it (Typical:
+                        DATA of the CD and its HELP)
+CRH/, DATA/MAP0/MAP0.001
+                        what the game reads from the CD (the movies and
+                        the file of its disc check), at their CD paths:
+                        the directory is also the CD
 AUDIO/                   the CD's audio tracks and their cue sheet;
                         the tracks come from a disc image that has them
                         (see "Music")
@@ -73,7 +77,7 @@ Configuration
 -------------
 
 The port's settings are in NightmareCreatures.cfg beside the program
-(the game's own are in DATA/NCSETUP.INI); the file describes them.
+(the game's own are in NCSETUP.INI); the file describes them.
 Another file is given with --config-file=FILE. The main one:
 
 3D=direct3d  the game's Direct3D renderer drawn with OpenGL (the default;

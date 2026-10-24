@@ -7,6 +7,6 @@ source "$GAME_REPO/SR-SDK/tools/run_common.sh"
 
 PROG=nightmare-creatures
 ENVP=NC
-DATA_MARKER=DATA/NC.EXE
+DATA_MARKER=NC.EXE
 
 run_wine "$@"
