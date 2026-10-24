@@ -7,8 +7,6 @@ source "$GAME_REPO/SR-SDK/tools/run_common.sh"
 
 PROG=nightmare-creatures
 ENVP=NC
-DATA_DEFAULT="$GAME_REPO/../iso/iso_unpacked/DATA"
-DATA_MARKER=NC.EXE
-CD_DEFAULT="$GAME_REPO/../iso/nightmare_creatures.cue"
+DATA_MARKER=DATA/NC.EXE
 
 run_native "$@"

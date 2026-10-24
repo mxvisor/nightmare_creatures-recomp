@@ -24,7 +24,6 @@ What is in this archive
 -----------------------
 
 nightmare-creatures.exe the port
-NightmareCreatures.cmd  the launcher
 NightmareCreatures.cfg  the port's settings (see "Configuration")
 *.dll                    the libraries above
 DATA/, CRH/, SPLASH/, DIRECTX/
@@ -43,11 +42,9 @@ taken as the game's directory.
 Running
 -------
 
-Run the launcher in the directory the archive was unpacked into:
+Run the program in the directory the archive was unpacked into:
 
-    NightmareCreatures.cmd
-
-or start nightmare-creatures.exe itself.
+    nightmare-creatures.exe
 
 The Windows version has so far been tested under Wine only.
 
@@ -93,7 +90,7 @@ NC_D3D=0/1     Direct3D off/on
 NC_D3D_GL=0/1  Direct3D on the software rasteriser / on OpenGL
 NC_FPS=1       print the frames per second to stderr every 2 seconds
 NC_CD_IMAGE    the CD's cue sheet
-NC_DATA_DIR    the game's directory, when the game is not started from it
+NC_DATA_DIR    the game's directory, when it is not the program's own
 NC_WRITE_ROOT  where the files the game writes go
 NC_NOSOUND=1   no digital sound (=0: sound, whatever the file says)
 NC_NOMUSIC=1   no music (=0: music, whatever the file says)
