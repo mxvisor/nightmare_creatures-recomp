@@ -10,6 +10,7 @@ define CloseHandle CloseHandle_asm2c
 define CompareStringA CompareStringA_asm2c
 define CompareStringW CompareStringW_asm2c
 define CreateAcceleratorTableA CreateAcceleratorTableA_asm2c
+define CreateDialogParamA CreateDialogParamA_asm2c
 define CreateFileA CreateFileA_asm2c
 define CreateFileMappingA CreateFileMappingA_asm2c
 define CreateRectRgn CreateRectRgn_asm2c
@@ -176,3 +177,7 @@ define joyGetPosEx joyGetPosEx_asm2c
 define lstrcpyA lstrcpyA_asm2c
 define mciGetErrorStringA mciGetErrorStringA_asm2c
 define mciSendStringA mciSendStringA_asm2c
+define CreateDirectoryA CreateDirectoryA_asm2c
+define DestroyWindow DestroyWindow_asm2c
+define auxGetDevCapsA auxGetDevCapsA_asm2c
+define auxGetNumDevs auxGetNumDevs_asm2c

@@ -807,3 +807,34 @@ proc RegOpenKeyExA_asm2c public
         Call_Asm_Return 5
 
 endp ; end procedure RegOpenKeyExA_asm2c
+
+
+; V15 additional import bridge (not bridged by the SDK's winapi layer)
+func CreateDialogParamA_c a0, a1, a2, a3, a4
+proc CreateDialogParamA_asm2c public
+
+        Call_Asm_Stack5 CreateDialogParamA_c
+
+        Call_Asm_Return 5
+
+endp ; end procedure CreateDialogParamA_asm2c
+
+; V15 additional import bridges (SDK's WinApi-mci.c defines the _c functions,
+; but the llasm code calls them by their plain names, so bridge them here)
+func auxGetDevCapsA_c a0, a1, a2
+proc auxGetDevCapsA_asm2c public
+
+        Call_Asm_Stack3 auxGetDevCapsA_c
+
+        Call_Asm_Return 3
+
+endp ; end procedure auxGetDevCapsA_asm2c
+
+func auxGetNumDevs_c
+proc auxGetNumDevs_asm2c public
+
+        Call_Asm_Stack0 auxGetNumDevs_c
+
+        Call_Asm_Return 0
+
+endp ; end procedure auxGetNumDevs_asm2c

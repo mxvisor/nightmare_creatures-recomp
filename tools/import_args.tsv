@@ -175,3 +175,8 @@ RegFlushKey	ADVAPI32.dll	1
 RegCloseKey	ADVAPI32.dll	1
 RegCreateKeyA	ADVAPI32.dll	3
 RegOpenKeyExA	ADVAPI32.dll	5
+DestroyWindow	USER32.dll	1
+CreateDialogParamA	USER32.dll	5
+CreateDirectoryA	KERNEL32.dll	2
+auxGetDevCapsA	WINMM.dll	3
+auxGetNumDevs	WINMM.dll	0

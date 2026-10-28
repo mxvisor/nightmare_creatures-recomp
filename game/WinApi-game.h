@@ -96,8 +96,12 @@ uint32_t CCALL RegCloseKey_c(uint32_t a0);
 uint32_t CCALL RegCreateKeyA_c(uint32_t a0, uint32_t a1, uint32_t a2);
 uint32_t CCALL RegOpenKeyExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
 
+uint32_t CCALL CreateDialogParamA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
 #ifdef __cplusplus
 }
 #endif
 
 #endif
+
+
