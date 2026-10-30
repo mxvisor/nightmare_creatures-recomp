@@ -8,7 +8,7 @@
 /* argv[0] of the guest's main: the original's file name */
 #define GAME_MAIN_FILENAME "NC.EXE"
 
-#define GAME_CONFIG_FILENAME "NightmareCreatures.cfg"
+#define GAME_CONFIG_FILENAME "nightmare-creatures.cfg"
 #define GAME_LOG_FILE "nightmare-creatures.log"
 
 /* the game's name in the port's messages */
