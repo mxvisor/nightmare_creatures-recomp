@@ -27,10 +27,7 @@ uint32_t CCALL CreateSemaphoreA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_
 uint32_t CCALL GetThreadPriority_c(uint32_t a0);
 uint32_t CCALL SuspendThread_c(uint32_t a0);
 uint32_t CCALL ReleaseSemaphore_c(uint32_t a0, uint32_t a1, uint32_t a2);
-uint32_t CCALL MapViewOfFile_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
-uint32_t CCALL CreateFileMappingA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
 uint32_t CCALL LocalAlloc_c(uint32_t a0, uint32_t a1);
-uint32_t CCALL UnmapViewOfFile_c(uint32_t a0);
 uint32_t CCALL GetPriorityClass_c(uint32_t a0);
 uint32_t CCALL GetSystemDirectoryA_c(uint32_t a0, uint32_t a1);
 uint32_t CCALL GetSystemDefaultLangID_c(void);
