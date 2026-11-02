@@ -60,10 +60,6 @@ static void Game_RegistryInit(void)
 void Game_WinStart(void)
 {
     fprintf(stderr, "Game_RuntimeInit complete, data_root='%s'\n", Game_DataRoot());
-    if (Winapi_Direct3DEnabled())
-        fprintf(stderr, "Renderer: Direct3D (%s)\n", Winapi_Direct3DGL() ? "OpenGL" : "software");
-    else
-        fprintf(stderr, "Renderer: DirectDraw (software)\n");
 
     Game_RegistryInit();
 }
