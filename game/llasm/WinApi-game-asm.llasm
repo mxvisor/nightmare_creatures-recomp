@@ -2,7 +2,7 @@
 ;;  Nightmare Creatures Win32 import bridges, generated from the import table of NC.EXE
 ;;  (argc from the MinGW x86 headers) by SR-SDK/tools/gen_import_shim.py.
 ;;  Each proc pops its stdcall arguments before returning into the emulated caller.
-;;  Generated: 2026-10-17
+;;  Generated: 2026-11-02
 ;;
 
 include llasm.llinc
@@ -189,16 +189,6 @@ proc UnmapViewOfFile_asm2c public
 endp ; end procedure UnmapViewOfFile_asm2c
 
 ; (KERNEL32.dll)
-func GetVolumeInformationA_c a0, a1, a2, a3, a4, a5, a6, a7
-proc GetVolumeInformationA_asm2c public
-
-        Call_Asm_Stack8 GetVolumeInformationA_c
-
-        Call_Asm_Return 8
-
-endp ; end procedure GetVolumeInformationA_asm2c
-
-; (KERNEL32.dll)
 func GetPriorityClass_c a0
 proc GetPriorityClass_asm2c public
 
@@ -207,16 +197,6 @@ proc GetPriorityClass_asm2c public
         Call_Asm_Return 1
 
 endp ; end procedure GetPriorityClass_asm2c
-
-; (KERNEL32.dll)
-func GetDriveTypeA_c a0
-proc GetDriveTypeA_asm2c public
-
-        Call_Asm_Stack1 GetDriveTypeA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetDriveTypeA_asm2c
 
 ; (KERNEL32.dll)
 func GetSystemDirectoryA_c a0, a1
@@ -307,16 +287,6 @@ proc TerminateProcess_asm2c public
         Call_Asm_Return 2
 
 endp ; end procedure TerminateProcess_asm2c
-
-; (KERNEL32.dll)
-func GetLogicalDriveStringsA_c a0, a1
-proc GetLogicalDriveStringsA_asm2c public
-
-        Call_Asm_Stack2 GetLogicalDriveStringsA_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure GetLogicalDriveStringsA_asm2c
 
 ; (KERNEL32.dll)
 func FindResourceA_c a0, a1, a2
@@ -808,8 +778,7 @@ proc RegOpenKeyExA_asm2c public
 
 endp ; end procedure RegOpenKeyExA_asm2c
 
-
-; V15 additional import bridge (not bridged by the SDK's winapi layer)
+; (USER32.dll)
 func CreateDialogParamA_c a0, a1, a2, a3, a4
 proc CreateDialogParamA_asm2c public
 
@@ -819,8 +788,7 @@ proc CreateDialogParamA_asm2c public
 
 endp ; end procedure CreateDialogParamA_asm2c
 
-; V15 additional import bridges (SDK's WinApi-mci.c defines the _c functions,
-; but the llasm code calls them by their plain names, so bridge them here)
+; (WINMM.dll)
 func auxGetDevCapsA_c a0, a1, a2
 proc auxGetDevCapsA_asm2c public
 
@@ -830,6 +798,7 @@ proc auxGetDevCapsA_asm2c public
 
 endp ; end procedure auxGetDevCapsA_asm2c
 
+; (WINMM.dll)
 func auxGetNumDevs_c
 proc auxGetNumDevs_asm2c public
 
