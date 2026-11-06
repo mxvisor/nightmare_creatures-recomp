@@ -81,8 +81,7 @@ The port's settings are in NightmareCreatures.cfg beside the program
 (the game's own are in NCSETUP.INI); the file describes them.
 Another file is given with --config-file=FILE. The main one:
 
-3D=direct3d  the game's Direct3D renderer drawn with OpenGL (the default;
-             the software rasteriser below when no OpenGL window can be made)
+3D=direct3d  the game's Direct3D renderer drawn with OpenGL (the default)
 3D=software  Direct3D drawn by the port's software rasteriser
 3D=off       the game's own software renderer (DirectDraw)
 

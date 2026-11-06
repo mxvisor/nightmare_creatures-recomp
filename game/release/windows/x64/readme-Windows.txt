@@ -80,8 +80,7 @@ The port's settings are in NightmareCreatures.cfg beside the program
 (the game's own are in NCSETUP.INI); the file describes them.
 Another file is given with --config-file=FILE. The main one:
 
-3D=direct3d  the game's Direct3D renderer drawn with OpenGL (the default;
-             the software rasteriser below when no OpenGL window can be made)
+3D=direct3d  the game's Direct3D renderer drawn with OpenGL (the default)
 3D=software  Direct3D drawn by the port's software rasteriser
 3D=off       the game's own software renderer (DirectDraw)
 
@@ -98,10 +97,6 @@ NC_DATA_DIR    the game's directory, when it is not the program's own
 NC_WRITE_ROOT  where the files the game writes go
 NC_NOSOUND=1   no digital sound (=0: sound, whatever the file says)
 NC_NOMUSIC=1   no music (=0: music, whatever the file says)
-
-Under Wine the port asks SDL for its OpenGL (or software) renderer, not for
-Direct3D 11: a prefix with DXVK would hang creating the Vulkan device on some
-drivers. SDL_RENDER_DRIVER, when set, is left as it is.
 
 
 Controls
