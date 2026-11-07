@@ -63,19 +63,3 @@ void Game_WinStart(void)
 
     Game_RegistryInit();
 }
-
-/* V15 additional import — stub (SDK provides DestroyWindow_c, CreateDirectoryA_c etc.) */
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-uint32_t CCALL CreateDialogParamA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
-    (void)a0; (void)a1; (void)a2; (void)a3; (void)a4;
-    fprintf(stderr, "CreateDialogParamA stub\n");
-    return 0;
-}
-
-#ifdef __cplusplus
-}
-#endif
