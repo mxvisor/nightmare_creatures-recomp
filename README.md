@@ -55,6 +55,7 @@ By default the port looks and plays as the original. A mod is a key of
 
 | Key | What it does |
 |---|---|
+| `Display_Additional_Resolutions` | the game's menu of display modes lists 1024×768, 1152×864, 1280×960, 1280×1024 and 1600×1200 too (`on`); also the panel's item "More resolutions", from the next start |
 | `Display_Antialiasing` | the edges of the 3D smoothed (multisampling: `on`, 2, 4, 8); with `3D=direct3d` |
 
 ## Not checked yet

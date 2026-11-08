@@ -36,6 +36,9 @@
 /* the port offers the game Direct3D (the config's 3D= and NC_D3D choose the renderer);
  * the game takes its Direct3D device with -D3D */
 #define GAME_DIRECT3D 1
+/* the game picks its display mode from DirectDraw's list in its menu: the panel's
+ * item of Display_Additional_Resolutions (modes above 800x600, a mod) */
+#define GAME_WINAPI_ADDITIONAL_RESOLUTIONS 1
 #define GAME_DIRECT3D_ARG "-D3D"
 
 /* Game_winmain.c: after the winapi layer is up (WinApi-game-impl.c) */
