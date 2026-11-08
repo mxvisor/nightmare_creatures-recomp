@@ -16,17 +16,19 @@ is in this archive").
 Libraries
 ---------
 
-The game requires following 64-bit libraries: SDL2, SDL2_mixer
-On debian based distributions these libraries are in following packages: libsdl2-2.0-0 libsdl2-mixer-2.0-0
+The game needs the 64-bit library SDL2 (on debian based distributions the
+package libsdl2-2.0-0). SDL2_mixer is in the archive, beside the program
+(libSDL2_mixer-2.0.so.0); the program takes it before the system's.
 
-The binary needs glibc 2.38 or newer.
+The binary needs glibc @GLIBC_MAX@ or newer.
 
 
 What is in this archive
 -----------------------
 
 nightmare-creatures     the port
-NightmareCreatures.cfg  the port's settings (see "Configuration")
+nightmare-creatures.cfg the port's settings (see "Configuration")
+libSDL2_mixer-2.0.so.0  the SDL2_mixer of the port (see "Libraries")
 NC.EXE, NCSETUP.*, MAP*/, PIC/, WAV/, HELP/
                         the game, as its installer puts it (Typical:
                         DATA of the CD and its HELP)
@@ -77,7 +79,7 @@ cue sheet and no music. Music=off in the cfg (or NC_NOMUSIC=1) turns it off.
 Configuration
 -------------
 
-The port's settings are in NightmareCreatures.cfg beside the program
+The port's settings are in nightmare-creatures.cfg beside the program
 (the game's own are in NCSETUP.INI); the file describes them.
 Another file is given with --config-file=FILE. The main one:
 
