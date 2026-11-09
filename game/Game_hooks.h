@@ -18,7 +18,7 @@
 #define GAME_ENV(name) "NC_" name
 
 /* a directory the game reads from the CD (the movies; the install leaves it
- * there): the game directory holding it is also the disc (a portable copy) */
+ * there): the game directory holding it is also the disc (a distrib copy) */
 #define GAME_CD_MARKER "CRH"
 /* the volume label of the disc, for a copy of it in a directory */
 #define GAME_CD_VOLUME_LABEL "NC_PC"
