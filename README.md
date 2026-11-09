@@ -77,7 +77,7 @@ executable against the SHA-256 in `game/recomp/`.
 ```sh
 git clone --recursive <this repository>
 cd nigthmare_creatures-recomp
-make linux      # build/bin/pc64-linux/nightmare-creatures
+make linux      # build/bin/x64-linux/nightmare-creatures-x64
 make windows    # MinGW-w64 cross build, with the SDL DLLs
 make apk        # Android, arm64
 make distrib    # the release archives, in build/distrib/

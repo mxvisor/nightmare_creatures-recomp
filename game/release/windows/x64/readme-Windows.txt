@@ -18,26 +18,26 @@ Libraries
 
 The libraries the game needs are in this archive: SDL2.dll (sdl2-compat,
 which runs on SDL3.dll), SDL3.dll and SDL2_mixer.dll.
-Keep them beside nightmare-creatures.exe.
+Keep them beside nightmare-creatures-x64.exe.
 
 
 What is in this archive
 -----------------------
 
-nightmare-creatures.exe the port
-NightmareCreatures.cfg  the port's settings (see "Configuration")
-*.dll                    the libraries above
+nightmare-creatures-x64.exe the port
+nightmare-creatures.cfg     the port's settings (see "Configuration")
+*.dll                       the libraries above
 NC.EXE, NCSETUP.*, MAP*/, PIC/, WAV/, HELP/
-                        the game, as its installer puts it (Typical:
-                        DATA of the CD and its HELP)
+                            the game, as its installer puts it (Typical:
+                            DATA of the CD and its HELP)
 CRH/, DATA/MAP0/MAP0.001
-                        what the game reads from the CD (the movies and
-                        the file of its disc check), at their CD paths:
-                        the directory is also the CD
-AUDIO/                   the CD's audio tracks and their cue sheet;
-                        the tracks come from a disc image that has them
-                        (see "Music")
-readme-Windows.txt       this file
+                            what the game reads from the CD (the movies and
+                            the file of its disc check), at their CD paths:
+                            the directory is also the CD
+AUDIO/                      the CD's audio tracks and their cue sheet;
+                            the tracks come from a disc image that has them
+                            (see "Music")
+readme-Windows.txt          this file
 
 Nothing is installed: the directory the archive is unpacked into is
 taken as the game's directory.
@@ -48,7 +48,7 @@ Running
 
 Run the program in the directory the archive was unpacked into:
 
-    nightmare-creatures.exe
+    nightmare-creatures-x64.exe
 
 The Windows version has so far been tested under Wine only.
 

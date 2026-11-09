@@ -26,20 +26,20 @@ The binary needs glibc @GLIBC_MAX@ or newer.
 What is in this archive
 -----------------------
 
-nightmare-creatures     the port
-nightmare-creatures.cfg the port's settings (see "Configuration")
-libSDL2_mixer-2.0.so.0  the SDL2_mixer of the port (see "Libraries")
+nightmare-creatures-x64     the port
+nightmare-creatures.cfg     the port's settings (see "Configuration")
+libSDL2_mixer-2.0.so.0      the SDL2_mixer of the port (see "Libraries")
 NC.EXE, NCSETUP.*, MAP*/, PIC/, WAV/, HELP/
-                        the game, as its installer puts it (Typical:
-                        DATA of the CD and its HELP)
+                            the game, as its installer puts it (Typical:
+                            DATA of the CD and its HELP)
 CRH/, DATA/MAP0/MAP0.001
-                        what the game reads from the CD (the movies and
-                        the file of its disc check), at their CD paths:
-                        the directory is also the CD
-AUDIO/                  the CD's audio tracks and their cue sheet;
-                        the tracks come from a disc image that has them
-                        (see "Music")
-readme-Linux.txt        this file
+                            what the game reads from the CD (the movies and
+                            the file of its disc check), at their CD paths:
+                            the directory is also the CD
+AUDIO/                      the CD's audio tracks and their cue sheet;
+                            the tracks come from a disc image that has them
+                            (see "Music")
+readme-Linux.txt            this file
 
 Nothing is installed: the directory the archive is unpacked into is
 taken as the game's directory.
@@ -50,7 +50,7 @@ Running
 
 Run the program in the directory the archive was unpacked into:
 
-    ./nightmare-creatures
+    ./nightmare-creatures-x64
 
 The window can be closed, or the port stopped, at any time; it writes
 nothing outside its directory yet.
