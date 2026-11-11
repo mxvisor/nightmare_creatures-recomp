@@ -47,6 +47,7 @@ loc_470110
 loc_4702E0
 loc_4702F4
 loc_47101C
+loc_471900
 loc_472340
 loc_472D50
 loc_472D64
