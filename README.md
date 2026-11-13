@@ -130,7 +130,8 @@ No D compiler is needed: SR-SDK has its own llasm translator in Python. More in
 ### 2. The sources
 
 ```sh
-git clone --recursive <this repository> nigthmare_creatures-recomp
+git clone --recursive https://github.com/mxvisor/nightmare_creatures-recomp.git
+cd nightmare_creatures-recomp
 ```
 
 `--recursive` brings [SR-SDK](https://github.com/mxvisor/SR-SDK) into `SR-SDK/` and SR
@@ -146,7 +147,7 @@ points:
 NIGHTMARE_CREATURES/
   iso/nightmare_creatures.bin     the image: the data track and the 24 audio tracks
   iso/nightmare_creatures.cue     its cue sheet
-  nigthmare_creatures-recomp/     this repository
+  nightmare_creatures-recomp/     this repository
 ```
 
 An image with the audio tracks gives the music; one with the data track only builds and
@@ -156,7 +157,7 @@ patch, the "Glide fix" builds) is refused.
 
 ### 4. Build
 
-From the repository:
+From the repository (`nightmare_creatures-recomp/`):
 
 ```sh
 make linux      # build/bin/x64-linux/nightmare-creatures-x64
@@ -219,7 +220,7 @@ off), `NC_D3D_GL=0` (the software rasteriser), `NC_FPS=1` (the frame rate on std
 
 ## License
 
-The code of this repository is under the MIT license, as its file headers say. SR-SDK
+The code of this repository is under the MIT license: see [`LICENSE`](LICENSE). SR-SDK
 and SR are under the MIT license as well: see `SR-SDK/LICENSE` and `SR-SDK/NOTICE.md`.
 SR is by Roman Pauer; this port stands on it.
 

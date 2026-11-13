@@ -1,2 +1,0 @@
-loc_4A15D8,4,;imul byte [esp+0x1c]|ext8s tmp1, eax|add tmpadr, esp, 0x1c|load8s tmp2, tmpadr, 4|mul tmp1, tmp1, tmp2|ins16 eax, eax, tmp1
-loc_45E56E,5,;Sleep(0) on every pass, so the flag is read again|PUSH 0|PUSH loc_45E56E_read|tcall Sleep|endp|proc loc_45E56E_read|;mov eax, [loc_A9B2F0]|load eax, loc_A9B2F0, 4 ; LS_PlayMovie waits for the LoadData thread: a load-only loop is hoisted out by LLVM
