@@ -1,10 +1,10 @@
 Nightmare Creatures for Linux (x64)
 Development version
 
-Development version: the game starts, plays the movies and the menu and
-the first level, with the Direct3D renderer or without it. Sound, music
-and the later levels have not been checked. What follows describes this
-archive as it is now.
+The game plays: the movies, the menus, the levels and the fighting, with
+sound and the CD's music, with the Direct3D renderer or without it; the
+first level has been played through, saved after it and loaded again. The
+whole game has not been played from start to end yet.
 
 This is a static recompilation of the game's NC.EXE (DATA/NC.EXE of the
 CD, a Windows 95 executable); it replaces NC.EXE, which is not needed to
@@ -88,8 +88,21 @@ Another file is given with --config-file=FILE. The main one:
 3D=off       the game's own software renderer (DirectDraw)
 
 The game takes Direct3D by itself; the port adds the game's -D3D to its
-command line. What is not drawn yet in either Direct3D renderer: fog,
-alpha test, bilinear texture filtering.
+command line.
+
+What the port adds, each off by default (the file and the panel describe
+them):
+
+Display_Additional_Resolutions  1024x768 ... 1600x1200 in the game's
+                                Display Options, Resolution
+Display_Antialiasing            the edges of the 3D smoothed
+Display_Shader                  a filter of the whole picture (smooth,
+                                pixelart, scanlines, crt, xbr, super-xbr)
+Display_Fullscreen              the whole screen instead of a window
+
+The port's panel opens with F12 (Display_OSD_Key): the size of the
+picture, the window or the whole screen, the frame rate, the gamepad, and
+these settings, saved in the cfg at once.
 
 The environment variables override the file:
 NC_D3D=0/1     Direct3D off/on
@@ -100,13 +113,17 @@ NC_DATA_DIR    the game's directory, when it is not the program's own
 NC_WRITE_ROOT  where the files the game writes go
 NC_NOSOUND=1   no digital sound (=0: sound, whatever the file says)
 NC_NOMUSIC=1   no music (=0: music, whatever the file says)
+NC_SHADER      the filter of the picture (as Display_Shader)
+NC_ANTIALIASING=4 or =0  the antialiasing (as Display_Antialiasing)
 
 
 Controls
 --------
 
-As in the game: the keyboard (and the gamepad, once input is in).
-The window can be resized.
+As in the game: the keyboard, and a gamepad: the game sees it as its
+joystick (choose the joystick in the game's controls). The game does not
+use the mouse; the port's panel takes it.
+The window can be resized; the picture keeps its shape, with black bars.
 
 
 Misc
