@@ -36,8 +36,11 @@
 
 /* What the installed game finds in the registry (HKLM\SOFTWARE\<publisher>\Nightmare Creatures):
  * the 3D settings its setup wrote.  EnableHAL decides if the game offers the Direct3D renderer
- * (the command line -PC and -D3D choose among the renderers it offers).  The publisher is
- * Kalisto in the original and Activision in the later builds. */
+ * (the command line -PC and -D3D choose among the renderers it offers).  ZBuffer=0, as the
+ * setup's NCSETUP.INI has it for every card but PowerVR (3DFX, Riva128, RagePRO, Mystique, ...):
+ * the game sorts its polygons and draws without the Z test; its shadows and decals lie in the
+ * plane of the ground and z-fight with ZBuffer=1.  The publisher is Kalisto in the original
+ * and Activision in the later builds. */
 static void Game_RegistryInit(void)
 {
     static const char *const keys[] = {
@@ -51,7 +54,7 @@ static void Game_RegistryInit(void)
         /* EnableHAL=1 if Direct3D is enabled, else 0 */
         int d3d_enabled = Winapi_Direct3DEnabled();
         Winapi_RegistrySetDword(keys[i], "EnableHAL", d3d_enabled ? 1 : 0);
-        Winapi_RegistrySetDword(keys[i], "ZBuffer", 1);
+        Winapi_RegistrySetDword(keys[i], "ZBuffer", 0);
         Winapi_RegistrySetDword(keys[i], "Animations", 1);
     }
 }
