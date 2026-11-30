@@ -181,3 +181,14 @@ define joyGetPosEx joyGetPosEx_asm2c
 define lstrcpyA lstrcpyA_asm2c
 define mciGetErrorStringA mciGetErrorStringA_asm2c
 define mciSendStringA mciSendStringA_asm2c
+;; the widescreen mod (NC-wide.c)
+extern nc_x2d_shift
+func nc_geom_offset $
+func nc_update_geom $
+func nc_mode_aspect width256, height
+func nc_x2d_x bits
+funcv nc_ot_node node
+funcv nc_draw_otag start
+funcv nc_board_geom
+funcv nc_movie_rect height
+funcv nc_side_planes camera

@@ -1,1 +1,16 @@
 loc_4A1380,main_
+loc_4C0D1C,nc_render_width
+loc_4C0D20,nc_render_height
+loc_4C0D38,nc_zoom_x
+loc_4C0D3C,nc_zoom_y
+loc_53412C,nc_geom_ofx
+loc_534128,nc_geom_ofy
+loc_5339D8,nc_centre_x
+loc_5339CC,nc_centre_xf
+loc_5339DC,nc_centre_y
+loc_5339D0,nc_centre_yf
+loc_944420,nc_movie_x0
+loc_944428,nc_movie_x1
+loc_4B6630,nc_rcos
+loc_4B8630,nc_rsin
+loc_4C00D0,nc_options

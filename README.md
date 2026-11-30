@@ -90,6 +90,11 @@ A mod is a key of `nightmare-creatures.cfg`, off by default, and an item of the 
 | `Display_Additional_Resolutions` | the game's Display Options, Resolution lists 1024×768, 1152×864, 1280×960, 1280×1024 and 1600×1200 too (`on`; the original lists 640×480 and 800×600); from the next start |
 | `Display_Antialiasing` | the edges of the 3D smoothed by multisampling (`on` = 4, or 2, 4, 8); with `3D=direct3d` |
 | `Display_Shader` | a filter of the whole picture: `smooth`, `pixelart`, `scanlines`, `crt`, `xbr`, `super-xbr` |
+| `Display_Widescreen` | the game's Resolution lists the 16:9 and 16:10 modes too, 854×480 … 1920×1200 (`on`; also the panel's item "Widescreen (next start)"): the 3D sees further at the sides, the HUD goes to the edges, the menus and the movies keep their 4:3 in the middle |
+
+![The same place in 4:3, 16:10 and 16:9 with Display_Widescreen](docs/widescreen.gif)
+
+*Display_Widescreen: the first level in 1280×960, 1280×800 and 1280×720.*
 
 ## Not done yet
 

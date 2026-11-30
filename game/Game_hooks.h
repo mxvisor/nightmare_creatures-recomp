@@ -39,6 +39,8 @@
 /* the game picks its display mode from DirectDraw's list in its menu: the panel's
  * item of Display_Additional_Resolutions (modes above 800x600, a mod) */
 #define GAME_WINAPI_ADDITIONAL_RESOLUTIONS 1
+/* the mod "Widescreen" (NC-wide.c): with Display_Widescreen=on the 16:9 and 16:10 modes in the list */
+#define GAME_WINAPI_WIDESCREEN 1
 #define GAME_DIRECT3D_ARG "-D3D"
 
 /* Game_winmain.c: after the winapi layer is up (WinApi-game-impl.c) */

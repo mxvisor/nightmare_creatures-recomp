@@ -1,0 +1,22 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Nightmare Creatures",
+  "wikidata": "Q536833",
+  "system": "PC (Windows)",
+  "type": "recomp",
+  "status": "in-progress",
+  "targets": ["Windows", "Linux", "Android"],
+  "toolchain": ["SR", "SR-SDK"],
+  "approach": "NC.EXE (Windows 95) statically recompiled with SR to llasm and compiled by LLVM; Direct3D is drawn with OpenGL, DirectDraw, DirectSound, DirectInput and the Win32 API come from SR-SDK's runtime on SDL2",
+  "original": {
+    "revision": "Windows 95 CD-ROM, 1997, v1.0",
+    "sha1": "eeca1af09ec4d691f949625f29a2371273bd5789"
+  },
+  "maintainers": [
+    {"name": "mxvisor", "link": "https://github.com/mxvisor"}
+  ],
+  "links": [
+    {"label": "SR, the static recompiler", "url": "https://github.com/M-HT/SR"}
+  ],
+  "notes": "The sha1 is of DATA/NC.EXE of the CD. The port needs your own copy of the CD."
+}
