@@ -185,6 +185,9 @@ extern "C" int16_t nc_rcos[4096];
 extern "C" int16_t nc_rsin[4096];
 /* [loc_4C00D0]: the game's options; its flag 0x20000000 the wider view */
 extern "C" uint32_t nc_options;
+/* [loc_8F09AC]: the square of the draw distance, from the camera: what is further is not drawn (a
+ * sector of the map by its centre, init_build_map; the people).  The level and the camera set it */
+extern "C" uint32_t nc_far2;
 
 /* an angle of the view (65536 to the turn), wider by the screen's width / height to 4:3 */
 static int32_t wide_angle(int32_t angle)
@@ -213,6 +216,19 @@ extern "C" void nc_side_planes(uint32_t camera)
     int16_t v;
 
     if (cam == 0) return;
+    /* the fog is by the depth, the draw distance from the camera: at an edge of the view a thing
+     * as deep is further, by sqrt(1 + tan^2) of the angle of the edge (the half of 320 seen at
+     * 240).  In the 4:3 the fog hides what goes; at the edge of a wider screen it would go before
+     * the fog: the draw distance is as much longer as it is further there.  Not more: more sectors
+     * fill the game's pool of points ("Trop de points") */
+    {
+        static uint32_t base, written;
+        double tw = (2.0 / 3.0) * (double)nc_render_width * 3.0 / ((double)nc_render_height * 4.0);
+
+        if (nc_far2 != written) base = nc_far2;
+        written = wide_mode() ? (uint32_t)(base * (1.0 + tw * tw) / (1.0 + 4.0 / 9.0)) : base;
+        nc_far2 = written;
+    }
 #define SET16(off, val) do { v = (int16_t)(val); memcpy(cam + (off), &v, 2); } while (0)
     SET16(0xC8, -sin_p);
     SET16(0xCC, -cos_p);

@@ -14,3 +14,4 @@ loc_944428,nc_movie_x1
 loc_4B6630,nc_rcos
 loc_4B8630,nc_rsin
 loc_4C00D0,nc_options
+loc_8F09AC,nc_far2
