@@ -219,8 +219,8 @@ extern "C" void nc_side_planes(uint32_t camera)
     /* the fog is by the depth, the draw distance from the camera: at an edge of the view a thing
      * as deep is further, by sqrt(1 + tan^2) of the angle of the edge (the half of 320 seen at
      * 240).  In the 4:3 the fog hides what goes; at the edge of a wider screen it would go before
-     * the fog: the draw distance is as much longer as it is further there.  Not more: more sectors
-     * fill the game's pool of points ("Trop de points") */
+     * the fog: the draw distance is as much longer as it is further there.  Not more: twice as far
+     * crashed the main menu (not by the pool of points: on the first level it was half full) */
     {
         static uint32_t base, written;
         double tw = (2.0 / 3.0) * (double)nc_render_width * 3.0 / ((double)nc_render_height * 4.0);
