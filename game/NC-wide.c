@@ -43,7 +43,8 @@
  * times FACTEUR_ZOOM_X (EMUL_DrawPrim, SET_TEST_FT3, D3D_LOW_drawSPRITE, PC_LOW_drawSPRITE):
  * nc_x2d_shift moves it by as much, so it keeps its 4:3 in the middle (0 for a 4:3 mode).
  * A vertex on an edge of the PlayStation's screen (x = 0, or 320) goes to the edge of the
- * wide one (nc_x2d_x): what covers the whole screen (the fade, set_fade_prim) covers it.
+ * wide one (nc_x2d_x): what covers the whole screen (the fade, set_fade_prim) covers it;
+ * not an end of a line (nc_x2d_line_x): the map cuts its lines there.
  * The HUD (the "board": the bars of life, the item) goes to the sides: its primitives hang
  * in the ordering table from the slot _OT_board ([loc_8E8784], 0x80 past the table's base),
  * and ParcoursOTag (loc_44F280) walks the table DrawOTag draws, the slots too (nc_ot_node);
@@ -132,6 +133,19 @@ extern "C" uint32_t nc_x2d_x(uint32_t bits)
     if (v.f > -0.5f && v.f < 0.5f) return bits;
     if (v.f > right - 0.5f && v.f < right + 0.5f) v.f += 2.0f * nc_x2d_shift;
     else v.f += nc_x2d_shift;
+    return v.u;
+}
+
+/* loc_450D0C, loc_450D63: x of an end of a line (LINE_F2).  The map (set_view_map) cuts its
+ * lines at the edges of the 4:3: such an end is not one of a primitive that covers the screen,
+ * it moves with the 4:3, as the line's other end */
+extern "C" uint32_t nc_x2d_line_x(uint32_t bits)
+{
+    union { uint32_t u; float f; } v;
+
+    v.u = bits;
+    if (nc_x2d_shift == 0.0f || in_board) return nc_x2d_x(bits);
+    v.f += nc_x2d_shift;
     return v.u;
 }
 

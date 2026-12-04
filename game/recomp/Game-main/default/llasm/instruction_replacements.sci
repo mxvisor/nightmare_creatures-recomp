@@ -30,8 +30,8 @@ loc_450B93,6,;the widescreen mod: x of a 2D vertex, its 4:3 in the middle of a w
 loc_450BEB,6,;the widescreen mod: x of a 2D vertex, its 4:3 in the middle of a wider screen|load tmp1, loc_4C0D38, 4|FMUL_FLOAT tmp1|FSTP_FLOAT|call nc_x2d_x tmp0|mov tmp1, tmp0|FLD_FLOAT tmp1
 loc_450C42,6,;the widescreen mod: x of a 2D vertex, its 4:3 in the middle of a wider screen|load tmp1, loc_4C0D38, 4|FMUL_FLOAT tmp1|FSTP_FLOAT|call nc_x2d_x tmp0|mov tmp1, tmp0|FLD_FLOAT tmp1
 loc_450C99,6,;the widescreen mod: x of a 2D vertex, its 4:3 in the middle of a wider screen|load tmp1, loc_4C0D38, 4|FMUL_FLOAT tmp1|FSTP_FLOAT|call nc_x2d_x tmp0|mov tmp1, tmp0|FLD_FLOAT tmp1
-loc_450D0C,6,;the widescreen mod: x of a 2D vertex, its 4:3 in the middle of a wider screen|load tmp1, loc_4C0D38, 4|FMUL_FLOAT tmp1|FSTP_FLOAT|call nc_x2d_x tmp0|mov tmp1, tmp0|FLD_FLOAT tmp1
-loc_450D63,6,;the widescreen mod: x of a 2D vertex, its 4:3 in the middle of a wider screen|load tmp1, loc_4C0D38, 4|FMUL_FLOAT tmp1|FSTP_FLOAT|call nc_x2d_x tmp0|mov tmp1, tmp0|FLD_FLOAT tmp1
+loc_450D0C,6,;the widescreen mod: x of a line's end (LINE_F2), moved with the 4:3 in the middle, also at an edge of it (the lines of the map are cut there)|load tmp1, loc_4C0D38, 4|FMUL_FLOAT tmp1|FSTP_FLOAT|call nc_x2d_line_x tmp0|mov tmp1, tmp0|FLD_FLOAT tmp1
+loc_450D63,6,;the widescreen mod: x of a line's end (LINE_F2), moved with the 4:3 in the middle, also at an edge of it (the lines of the map are cut there)|load tmp1, loc_4C0D38, 4|FMUL_FLOAT tmp1|FSTP_FLOAT|call nc_x2d_line_x tmp0|mov tmp1, tmp0|FLD_FLOAT tmp1
 loc_451B33,6,;the widescreen mod: x of a 2D vertex, its 4:3 in the middle of a wider screen|load tmp1, loc_4C0D38, 4|FMUL_FLOAT tmp1|FSTP_FLOAT|call nc_x2d_x tmp0|mov tmp1, tmp0|FLD_FLOAT tmp1
 loc_451C8D,6,;the widescreen mod: x of a 2D vertex, its 4:3 in the middle of a wider screen|load tmp1, loc_4C0D38, 4|FMUL_FLOAT tmp1|FSTP_FLOAT|call nc_x2d_x tmp0|mov tmp1, tmp0|FLD_FLOAT tmp1
 loc_451DE1,6,;the widescreen mod: x of a 2D vertex, its 4:3 in the middle of a wider screen|load tmp1, loc_4C0D38, 4|FMUL_FLOAT tmp1|FSTP_FLOAT|call nc_x2d_x tmp0|mov tmp1, tmp0|FLD_FLOAT tmp1
