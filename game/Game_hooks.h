@@ -47,7 +47,4 @@
 void Game_WinStart(void);
 #define GAME_WIN_START() Game_WinStart()
 
-/* the on-screen gamepad of the Android build (game/Game_touchlayout.h) */
-#define GAME_WINAPI_TOUCH_GAMEPAD 1
-
 #endif /* _GAME_HOOKS_H_INCLUDED_ */
