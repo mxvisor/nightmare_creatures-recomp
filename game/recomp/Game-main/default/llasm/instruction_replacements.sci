@@ -1,4 +1,3 @@
-loc_49B4F8,4,;imul byte [esp+0x1c]|ext8s tmp1, eax|add tmpadr, esp, 0x1c|load8s tmp2, tmpadr, 4|mul tmp1, tmp1, tmp2|ins16 eax, eax, tmp1
 loc_45C9CE,5,;Sleep(0) on every pass, so the flag is read again|PUSH 0|PUSH loc_45C9CE_read|tcall Sleep|endp|proc loc_45C9CE_read|;mov eax, [loc_944970]|load eax, loc_944970, 4 ; LS_PlayMovie waits for the LoadData thread: a load-only loop is hoisted out by LLVM
 loc_44CDB0,3,;the widescreen mod (NC-wide.c): SetGeomOffset for a 16:9 mode (the scale from the height, the centre in the middle)|call nc_geom_offset $|ctcallz tmp0, loc_44CDB0_game|tcall loc_44CDB0_ret|endp|proc loc_44CDB0_ret|POP tmp1|tcall tmp1|endp|proc loc_44CDB0_game|sub esp, esp, 16
 loc_44CE70,3,;the widescreen mod: UpDateGeom for a 16:9 mode|call nc_update_geom $|ctcallz tmp0, loc_44CE70_game|tcall loc_44CE70_ret|endp|proc loc_44CE70_ret|POP tmp1|tcall tmp1|endp|proc loc_44CE70_game|sub esp, esp, 8
